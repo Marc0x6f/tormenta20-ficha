@@ -1,23 +1,36 @@
-<tr id="pericia-{{ item.pericia.pk }}">
-  <td>{{ item.pericia.nome }}</td>
-  <td>{{ item.pericia.get_atributo_base_display }}</td>
-  <td style="text-align:center">
+<tr id="pericia-{{ item.pericia.pk }}" class="{% if item.treinada %}treinada{% endif %}">
+  <td>
+    {{ item.pericia.nome }}
+    {% if item.pericia.so_treinada %}<span style="font-size:.65rem;color:#888;margin-left:3px" title="Somente treinada">G</span>{% endif %}
+  </td>
+  <td class="center" style="color:#666;font-weight:600">{{ item.pericia.atributo_base }}</td>
+  <td class="center eq">{{ item.meio_nivel|default:0 }}</td>
+  <td class="center">
+    <span style="color:{% if item.mod_atributo > 0 %}#2a7a2a{% elif item.mod_atributo < 0 %}#c00{% else %}#777{% endif %};font-weight:600">
+      {% if item.mod_atributo >= 0 %}+{% endif %}{{ item.mod_atributo|default:0 }}
+    </span>
+  </td>
+  <td class="center">
     {% if item.treinada %}
-      <span class="badge badge-green">Sim</span>
+      <span style="color:#8a6000;font-weight:700">+{{ item.bonus_treinamento|default:0 }}</span>
     {% else %}
-      <span class="badge badge-gray">Não</span>
+      <span style="color:#ccc">—</span>
     {% endif %}
   </td>
-  <td style="text-align:center;font-weight:bold">
-    {% if item.total >= 0 %}+{% endif %}{{ item.total }}
+  <td class="center" style="color:#555">{% if item.outros_bonus %}+{{ item.outros_bonus }}{% else %}—{% endif %}</td>
+  <td class="center eq" style="color:#bbb">=</td>
+  <td class="total">
+    <span style="color:{% if item.total > 0 %}#1a1a2e{% elif item.total < 0 %}#c00{% else %}#777{% endif %}">
+      {% if item.total >= 0 %}+{% endif %}{{ item.total }}
+    </span>
   </td>
-  <td style="text-align:center">
-    <button class="btn btn-sm btn-secondary"
+  <td class="center">
+    <button class="btn btn-sm {% if item.treinada %}btn-primary{% else %}btn-secondary{% endif %}"
             hx-post="{% url 'personagens:toggle_pericia' personagem.pk item.pericia.pk %}"
             hx-target="#pericia-{{ item.pericia.pk }}"
             hx-swap="outerHTML"
             hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'>
-      {% if item.treinada %}Destreinar{% else %}Treinar{% endif %}
+      {% if item.treinada %}✓ Treinada{% else %}Treinar{% endif %}
     </button>
   </td>
 </tr>

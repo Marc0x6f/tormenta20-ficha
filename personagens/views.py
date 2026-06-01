@@ -1,3 +1,5 @@
+import json
+
 from django.contrib.auth import login
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.forms import UserCreationForm
@@ -13,10 +15,38 @@ from domain.calculo import (
     calcular_pericia,
     calcular_pm_maximo,
     calcular_pv_maximo,
+    meio_nivel,
+    modificador,
 )
-from regras.models import Pericia
+from regras.models import Classe, Pericia, Raca
 from .forms import NivelClasseFormSet, PersonagemForm
 from .models import PericiaPersonagem, Personagem
+
+
+def _racas_json():
+    return json.dumps([
+        {
+            'id': r.pk, 'nome': r.nome,
+            'mod_forca': r.mod_forca, 'mod_destreza': r.mod_destreza,
+            'mod_constituicao': r.mod_constituicao, 'mod_inteligencia': r.mod_inteligencia,
+            'mod_sabedoria': r.mod_sabedoria, 'mod_carisma': r.mod_carisma,
+            'deslocamento': r.deslocamento, 'descricao': r.descricao,
+        }
+        for r in Raca.objects.all()
+    ])
+
+
+def _classes_json():
+    return json.dumps([
+        {
+            'id': c.pk, 'nome': c.nome,
+            'pv_inicial': c.pv_inicial, 'pv_por_nivel': c.pv_por_nivel,
+            'pm_por_nivel': c.pm_por_nivel,
+            'qtd_pericias_treinadas': c.qtd_pericias_treinadas,
+            'descricao': c.descricao,
+        }
+        for c in Classe.objects.all()
+    ])
 
 
 # ---------------------------------------------------------------------------
@@ -59,6 +89,11 @@ class PersonagemCreateView(LoginRequiredMixin, CreateView):
             ctx['niveis_formset'] = NivelClasseFormSet(self.request.POST)
         else:
             ctx['niveis_formset'] = NivelClasseFormSet()
+        ctx['racas_json'] = _racas_json()
+        ctx['classes_json'] = _classes_json()
+        ctx['initial_attrs'] = json.dumps({'forca': 10, 'destreza': 10, 'constituicao': 10,
+                                           'inteligencia': 10, 'sabedoria': 10, 'carisma': 10})
+        ctx['is_new'] = True
         return ctx
 
     def form_valid(self, form):
@@ -87,6 +122,15 @@ class PersonagemUpdateView(LoginRequiredMixin, UpdateView):
             ctx['niveis_formset'] = NivelClasseFormSet(self.request.POST, instance=self.object)
         else:
             ctx['niveis_formset'] = NivelClasseFormSet(instance=self.object)
+        ctx['racas_json'] = _racas_json()
+        ctx['classes_json'] = _classes_json()
+        p = self.object
+        ctx['initial_attrs'] = json.dumps({
+            'forca': p.forca, 'destreza': p.destreza, 'constituicao': p.constituicao,
+            'inteligencia': p.inteligencia, 'sabedoria': p.sabedoria, 'carisma': p.carisma,
+        })
+        ctx['initial_raca_id'] = p.raca_id or ''
+        ctx['is_new'] = False
         return ctx
 
     def form_valid(self, form):
@@ -154,12 +198,22 @@ class PersonagemDetailView(LoginRequiredMixin, DetailView):
                 treinada=treinada,
                 outros_bonus=outros,
             )
+            _ATRIBUTO_MAP = {
+                'FOR': 'forca', 'DES': 'destreza', 'CON': 'constituicao',
+                'INT': 'inteligencia', 'SAB': 'sabedoria', 'CAR': 'carisma',
+            }
+            mod_atr = atrs.mod(_ATRIBUTO_MAP[per.atributo_base])
+            bt = (2 if nivel_total < 7 else 4 if nivel_total < 15 else 6) if treinada else 0
+            mn = meio_nivel(nivel_total)
             total = calcular_pericia(entrada, atrs, nivel_total)
             pericias_lista.append({
                 'pericia': per,
                 'treinada': treinada,
                 'total': total,
                 'outros_bonus': outros,
+                'meio_nivel': mn,
+                'mod_atributo': mod_atr,
+                'bonus_treinamento': bt,
             })
 
         atributos = {
@@ -178,6 +232,7 @@ class PersonagemDetailView(LoginRequiredMixin, DetailView):
             'pv_max': pv_max,
             'pm_max': pm_max,
             'defesa': defesa,
+            'deslocamento': raca.deslocamento if raca else 9,
             'pericias_lista': pericias_lista,
         })
         return ctx

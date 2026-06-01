@@ -1,95 +1,240 @@
 {% extends "base.html" %}
 {% block title %}{{ object.nome }} — Tormenta20{% endblock %}
+
 {% block content %}
+<style>
+  .ficha { max-width:1100px; margin:0 auto; font-size:.88rem; }
+  .ficha-section { background:#fff; border:2px solid #1a1a2e; border-radius:6px; margin-bottom:.85rem; }
+  .ficha-section-header { background:#1a1a2e; color:#e8b86d; padding:.35rem 1rem; font-weight:700; font-size:.78rem; letter-spacing:.1em; text-transform:uppercase; border-radius:3px 3px 0 0; display:flex; align-items:center; justify-content:space-between; }
+  .ficha-section-body { padding:.85rem 1rem; }
 
-<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem;flex-wrap:wrap;gap:.75rem;">
-  <h1 style="margin:0">{{ object.nome }}</h1>
-  <div style="display:flex;gap:.5rem;">
-    <a href="{% url 'personagens:editar' object.pk %}" class="btn btn-secondary btn-sm">Editar</a>
-    <a href="{% url 'personagens:dashboard' %}" class="btn btn-secondary btn-sm">← Voltar</a>
+  /* Cabeçalho da ficha */
+  .ficha-header { display:grid; grid-template-columns:2fr 1fr 1fr 1fr 1fr; gap:0; border:2px solid #1a1a2e; border-radius:6px; overflow:hidden; margin-bottom:.85rem; background:#fff; }
+  .ficha-header-cell { padding:.4rem .7rem; border-right:1px solid #ccc; }
+  .ficha-header-cell:last-child { border-right:none; }
+  .fhc-label { font-size:.65rem; font-weight:700; text-transform:uppercase; letter-spacing:.08em; color:#888; display:block; }
+  .fhc-value { font-size:.95rem; font-weight:700; color:#1a1a2e; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+
+  /* Atributos */
+  .attr-grid { display:grid; grid-template-columns:repeat(6,1fr); gap:.6rem; }
+  .attr-box { border:2px solid #1a1a2e; border-radius:5px; text-align:center; }
+  .attr-sigla { background:#1a1a2e; color:#e8b86d; font-size:.7rem; font-weight:700; letter-spacing:.1em; padding:.25rem; }
+  .attr-val { font-size:1.8rem; font-weight:900; color:#1a1a2e; line-height:1.1; padding:.3rem 0 0; }
+  .attr-mod { font-size:.95rem; font-weight:700; padding:.05rem 0 .2rem; }
+  .attr-mod.pos { color:#2a7a2a; }
+  .attr-mod.neg { color:#c00; }
+  .attr-mod.zero { color:#777; }
+  .attr-base { font-size:.65rem; color:#aaa; padding:.1rem .3rem .35rem; }
+
+  /* Recursos */
+  .recursos-grid { display:grid; grid-template-columns:1fr 1fr 1fr 1fr; gap:.6rem; }
+  .recurso-box { border:2px solid #1a1a2e; border-radius:5px; text-align:center; }
+  .recurso-label { background:#1a1a2e; color:#e8b86d; font-size:.65rem; font-weight:700; letter-spacing:.08em; padding:.25rem; }
+  .recurso-val { font-size:1.3rem; font-weight:900; color:#1a1a2e; padding:.35rem .5rem; }
+  .recurso-val span.sep { color:#ccc; font-weight:300; }
+  .recurso-sub { font-size:.65rem; color:#aaa; padding:.1rem .3rem .3rem; }
+
+  /* Linha central: atributos + recursos */
+  .ficha-stats { display:grid; grid-template-columns:3fr 2fr; gap:.85rem; margin-bottom:.85rem; }
+
+  /* Perícias */
+  .pericias-table { width:100%; border-collapse:collapse; font-size:.82rem; }
+  .pericias-table th { background:#e8e8e8; padding:.35rem .5rem; text-align:center; font-size:.7rem; letter-spacing:.05em; font-weight:700; color:#444; border-bottom:2px solid #ccc; }
+  .pericias-table th.left { text-align:left; }
+  .pericias-table td { padding:.3rem .5rem; border-bottom:1px solid #f0f0f0; vertical-align:middle; }
+  .pericias-table tr:hover { background:#fafafa; }
+  .pericias-table tr.treinada { background:#f8f4e8; }
+  .pericias-table td.center { text-align:center; }
+  .pericias-table td.total { font-weight:700; font-size:.95rem; text-align:center; }
+  .pericias-table .eq { color:#aaa; font-weight:300; }
+  .badge-treinada { background:#1a1a2e; color:#e8b86d; border-radius:3px; padding:.1rem .35rem; font-size:.68rem; font-weight:700; }
+  .badge-nao { background:#eee; color:#999; border-radius:3px; padding:.1rem .35rem; font-size:.68rem; }
+
+  .ficha-2col { display:grid; grid-template-columns:1fr 1fr; gap:.85rem; }
+  .ficha-3col { display:grid; grid-template-columns:1fr 1fr 1fr; gap:.85rem; }
+
+  /* Defesa destaque */
+  .defesa-formula { display:flex; align-items:center; gap:.4rem; flex-wrap:wrap; font-size:.85rem; }
+  .df-val { font-size:1.4rem; font-weight:900; color:#1a1a2e; }
+  .df-op { color:#aaa; font-size:1rem; }
+  .df-box { border:1px solid #ccc; border-radius:4px; padding:.25rem .5rem; text-align:center; min-width:50px; }
+  .df-box .v { font-weight:700; font-size:1rem; color:#1a1a2e; }
+  .df-box .l { font-size:.6rem; color:#888; text-transform:uppercase; }
+</style>
+
+<div class="ficha">
+
+  <!-- Barra de ações -->
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.75rem">
+    <h1 style="margin:0;font-size:1.3rem">{{ object.nome }}</h1>
+    <div style="display:flex;gap:.5rem">
+      <a href="{% url 'personagens:editar' object.pk %}" class="btn btn-secondary btn-sm">✏ Editar</a>
+      <a href="{% url 'personagens:dashboard' %}" class="btn btn-secondary btn-sm">← Voltar</a>
+    </div>
   </div>
-</div>
 
-<!-- Identificação -->
-<div class="card">
-  <div style="display:flex;gap:2rem;flex-wrap:wrap;font-size:.9rem;">
-    <div><strong>Raça:</strong> {{ object.raca|default:"—" }}</div>
-    <div><strong>Origem:</strong> {{ object.origem|default:"—" }}</div>
-    <div><strong>Divindade:</strong> {{ object.divindade|default:"—" }}</div>
-    <div><strong>Nível total:</strong> {{ nivel_total }}</div>
-    {% for nc in niveis %}
-      <div><strong>{{ nc.classe }}:</strong> nível {{ nc.nivel }}</div>
-    {% endfor %}
-  </div>
-</div>
-
-<!-- Atributos -->
-<div class="card">
-  <h3>Atributos</h3>
-  <div class="stat-block">
-    {% for nome, vals in atributos.items %}
-    <div class="stat">
-      <div class="label">{{ nome|capfirst }}</div>
-      <div class="value">{{ vals.0 }}</div>
-      <div class="label">mod {% if vals.1 >= 0 %}+{% endif %}{{ vals.1 }}</div>
+  <!-- CABEÇALHO DA FICHA -->
+  <div class="ficha-header">
+    <div class="ficha-header-cell">
+      <span class="fhc-label">Personagem</span>
+      <span class="fhc-value">{{ object.nome }}</span>
     </div>
-    {% endfor %}
-  </div>
-</div>
-
-<!-- Derivados -->
-<div class="card">
-  <h3>Derivados</h3>
-  <div class="stat-block">
-    <div class="stat">
-      <div class="label">PV atual / máx</div>
-      <div class="value">{{ object.pv_atual }} / {{ pv_max }}</div>
+    <div class="ficha-header-cell">
+      <span class="fhc-label">Raça</span>
+      <span class="fhc-value">{{ object.raca|default:"—" }}</span>
     </div>
-    <div class="stat">
-      <div class="label">PM atual / máx</div>
-      <div class="value">{{ object.pm_atual }} / {{ pm_max }}</div>
+    <div class="ficha-header-cell">
+      <span class="fhc-label">Origem</span>
+      <span class="fhc-value">{{ object.origem|default:"—" }}</span>
     </div>
-    <div class="stat">
-      <div class="label">Defesa</div>
-      <div class="value">{{ defesa }}</div>
+    <div class="ficha-header-cell">
+      <span class="fhc-label">Classe &amp; Nível</span>
+      <span class="fhc-value">
+        {% for nc in niveis %}{{ nc.classe }} {{ nc.nivel }}{% if not forloop.last %} / {% endif %}{% empty %}—{% endfor %}
+      </span>
     </div>
-    <div class="stat">
-      <div class="label">Dinheiro (TO)</div>
-      <div class="value">{{ object.dinheiro }}</div>
+    <div class="ficha-header-cell">
+      <span class="fhc-label">Divindade</span>
+      <span class="fhc-value">{{ object.divindade|default:"—" }}</span>
     </div>
   </div>
-</div>
 
-<!-- Perícias -->
-<div class="card">
-  <h3>Perícias</h3>
-  {% if pericias_lista %}
-  <table>
-    <thead>
-      <tr>
-        <th>Perícia</th>
-        <th>Atributo</th>
-        <th style="text-align:center">Treinada</th>
-        <th style="text-align:center">Total</th>
-        <th style="text-align:center">Ação</th>
-      </tr>
-    </thead>
-    <tbody>
-      {% for item in pericias_lista %}
-        {% include "personagens/partials/pericia_row.html" with personagem=object %}
-      {% endfor %}
-    </tbody>
-  </table>
-  {% else %}
-    <p style="color:#888">Nenhuma perícia cadastrada no sistema ainda.</p>
+  <!-- ATRIBUTOS + RECURSOS -->
+  <div class="ficha-stats">
+
+    <!-- Atributos -->
+    <div class="ficha-section" style="margin:0">
+      <div class="ficha-section-header">Atributos</div>
+      <div class="ficha-section-body">
+        <div class="attr-grid">
+          {% for nome, vals in atributos.items %}
+          <div class="attr-box">
+            <div class="attr-sigla">{{ nome|upper|slice:":3" }}</div>
+            <div class="attr-val">{{ vals.0 }}</div>
+            <div class="attr-mod {% if vals.1 > 0 %}pos{% elif vals.1 < 0 %}neg{% else %}zero{% endif %}">
+              {% if vals.1 >= 0 %}+{% endif %}{{ vals.1 }}
+            </div>
+            <div class="attr-base">mod</div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+
+    <!-- Recursos -->
+    <div>
+      <div class="ficha-section" style="margin:0 0 .6rem 0">
+        <div class="ficha-section-header">Recursos</div>
+        <div class="ficha-section-body" style="padding:.6rem">
+          <div class="recursos-grid">
+            <div class="recurso-box">
+              <div class="recurso-label">Pontos de Vida</div>
+              <div class="recurso-val">{{ object.pv_atual }}<span class="sep"> / </span>{{ pv_max }}</div>
+              <div class="recurso-sub">atual / máximo</div>
+            </div>
+            <div class="recurso-box">
+              <div class="recurso-label">Pontos de Mana</div>
+              <div class="recurso-val">{{ object.pm_atual }}<span class="sep"> / </span>{{ pm_max }}</div>
+              <div class="recurso-sub">atual / máximo</div>
+            </div>
+            <div class="recurso-box">
+              <div class="recurso-label">Nível Total</div>
+              <div class="recurso-val">{{ nivel_total }}</div>
+              <div class="recurso-sub">½ nível (perícias)</div>
+            </div>
+            <div class="recurso-box">
+              <div class="recurso-label">Dinheiro</div>
+              <div class="recurso-val" style="font-size:1rem;padding:.45rem">{{ object.dinheiro }} TO</div>
+              <div class="recurso-sub">&nbsp;</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Defesa e Deslocamento -->
+      <div class="ficha-section" style="margin:0">
+        <div class="ficha-section-header">Defesa &amp; Movimento</div>
+        <div class="ficha-section-body" style="padding:.6rem 1rem">
+          <div class="defesa-formula">
+            <div class="df-box">
+              <div class="v" style="font-size:1.8rem;color:#c00;font-weight:900">{{ defesa }}</div>
+              <div class="l">Defesa</div>
+            </div>
+            <span class="df-op">=</span>
+            <div class="df-box">
+              <div class="v">10</div>
+              <div class="l">base</div>
+            </div>
+            <span class="df-op">+</span>
+            <div class="df-box">
+              <div class="v">{{ atributos.destreza.1|default:0 }}</div>
+              <div class="l">mod DES</div>
+            </div>
+            <span class="df-op">+</span>
+            <div class="df-box">
+              <div class="v">0</div>
+              <div class="l">armadura</div>
+            </div>
+            <span class="df-op">+</span>
+            <div class="df-box">
+              <div class="v">0</div>
+              <div class="l">escudo</div>
+            </div>
+          </div>
+          <div style="margin-top:.6rem;display:flex;align-items:center;gap:.5rem">
+            <div class="df-box" style="min-width:70px">
+              <div class="v">{{ deslocamento }}m</div>
+              <div class="l">Deslocamento</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PERÍCIAS -->
+  <div class="ficha-section">
+    <div class="ficha-section-header">
+      <span>Perícias</span>
+      <span style="font-size:.7rem;font-weight:400;opacity:.8">fórmula: ½ nível + mod atributo + treinamento + outros</span>
+    </div>
+    <div class="ficha-section-body" style="padding:.5rem">
+      {% if pericias_lista %}
+      <table class="pericias-table">
+        <thead>
+          <tr>
+            <th class="left" style="width:30%">Perícia</th>
+            <th style="width:6%">Atr.</th>
+            <th style="width:8%">½ nível</th>
+            <th style="width:8%">Mod. Atr.</th>
+            <th style="width:8%">Treino</th>
+            <th style="width:8%">Outros</th>
+            <th style="width:6%">=</th>
+            <th style="width:8%">Total</th>
+            <th style="width:18%">Ação</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in pericias_lista %}
+            {% include "personagens/partials/pericia_row.html" with personagem=object %}
+          {% endfor %}
+        </tbody>
+      </table>
+      {% else %}
+        <p style="color:#aaa;text-align:center;padding:1rem">Nenhuma perícia cadastrada no sistema.</p>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- ANOTAÇÕES -->
+  {% if object.anotacoes %}
+  <div class="ficha-section">
+    <div class="ficha-section-header">Anotações / Histórico</div>
+    <div class="ficha-section-body">
+      <p style="white-space:pre-wrap;margin:0;font-size:.9rem;line-height:1.6">{{ object.anotacoes }}</p>
+    </div>
+  </div>
   {% endif %}
-</div>
 
-{% if object.anotacoes %}
-<div class="card">
-  <h3>Anotações</h3>
-  <p style="white-space:pre-wrap">{{ object.anotacoes }}</p>
 </div>
-{% endif %}
-
 {% endblock %}

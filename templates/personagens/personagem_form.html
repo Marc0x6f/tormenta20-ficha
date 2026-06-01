@@ -1,66 +1,387 @@
 {% extends "base.html" %}
-{% block title %}{% if object %}Editar{% else %}Novo{% endif %} Personagem — Tormenta20{% endblock %}
+{% block title %}{% if is_new %}Novo Personagem{% else %}Editar {{ object.nome }}{% endif %} — Tormenta20{% endblock %}
+
 {% block content %}
-<h1>{% if object %}Editar {{ object.nome }}{% else %}Novo Personagem{% endif %}</h1>
+<style>
+  .ficha-form { max-width: 1100px; margin: 0 auto; }
+  .ficha-section { background:#fff; border:2px solid #1a1a2e; border-radius:6px; margin-bottom:1rem; }
+  .ficha-section-header { background:#1a1a2e; color:#e8b86d; padding:.4rem 1rem; font-weight:700; font-size:.85rem; letter-spacing:.08em; text-transform:uppercase; border-radius:3px 3px 0 0; }
+  .ficha-section-body { padding:1rem; }
+  .ficha-grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+  .ficha-grid-3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:1rem; }
+  .field-group { display:flex; flex-direction:column; gap:.25rem; }
+  .field-group label { font-size:.75rem; font-weight:700; text-transform:uppercase; color:#555; letter-spacing:.05em; }
+  .field-group input, .field-group select, .field-group textarea { border:1px solid #ccc; border-radius:4px; padding:.4rem .6rem; font-size:.95rem; width:100%; }
+  .field-group select:focus, .field-group input:focus { outline:none; border-color:#1a1a2e; box-shadow:0 0 0 2px rgba(26,26,46,.15); }
 
-<form method="post">
-  {% csrf_token %}
+  /* Atributos */
+  .attr-grid { display:grid; grid-template-columns:repeat(6,1fr); gap:.75rem; }
+  .attr-box { border:2px solid #1a1a2e; border-radius:6px; text-align:center; overflow:hidden; }
+  .attr-name { background:#1a1a2e; color:#e8b86d; font-size:.7rem; font-weight:700; letter-spacing:.08em; padding:.3rem; text-transform:uppercase; }
+  .attr-total { font-size:2rem; font-weight:900; color:#1a1a2e; line-height:1; padding:.4rem 0 .1rem; }
+  .attr-mod  { font-size:1rem; font-weight:700; padding:.1rem 0 .3rem; }
+  .attr-mod.pos { color:#2a7a2a; }
+  .attr-mod.neg { color:#c00; }
+  .attr-mod.zero { color:#666; }
+  .attr-breakdown { font-size:.72rem; color:#888; padding:.2rem .4rem; border-top:1px solid #eee; background:#fafafa; min-height:1.6rem; }
+  .attr-controls { display:flex; align-items:center; justify-content:center; gap:.5rem; padding:.5rem .4rem; border-top:1px solid #eee; }
+  .attr-controls .base-val { font-size:1.1rem; font-weight:700; min-width:2rem; text-align:center; }
+  .attr-btn { width:26px; height:26px; border:2px solid #1a1a2e; border-radius:4px; background:#fff; cursor:pointer; font-size:1rem; font-weight:700; color:#1a1a2e; display:flex; align-items:center; justify-content:center; transition:.15s; }
+  .attr-btn:hover:not(:disabled) { background:#1a1a2e; color:#fff; }
+  .attr-btn:disabled { border-color:#ccc; color:#ccc; cursor:not-allowed; }
+  .attr-cost { font-size:.68rem; color:#888; text-align:center; padding:.2rem 0 .4rem; }
 
-  <div class="card">
-    <h3>Identificação</h3>
-    <div class="form-group">
-      <label>Nome</label>{{ form.nome }}{{ form.nome.errors }}
+  /* Pontos */
+  .pontos-bar { display:flex; align-items:center; gap:1rem; margin-bottom:1rem; padding:.6rem 1rem; background:#f8f8f8; border:1px solid #ddd; border-radius:6px; }
+  .pontos-label { font-size:.8rem; font-weight:700; text-transform:uppercase; color:#555; }
+  .pontos-count { font-size:1.6rem; font-weight:900; }
+  .pontos-count.ok { color:#2a7a2a; }
+  .pontos-count.over { color:#c00; }
+  .pontos-total { font-size:.9rem; color:#888; }
+  .pontos-pip { display:flex; gap:3px; flex-wrap:wrap; }
+  .pontos-pip span { width:12px; height:12px; border-radius:2px; display:inline-block; }
+  .pip-used { background:#1a1a2e; }
+  .pip-free { background:#ddd; }
+
+  /* Prévia raça/classe */
+  .preview-box { background:#f8f4e8; border:1px solid #e8b86d; border-radius:6px; padding:.75rem 1rem; font-size:.82rem; color:#444; min-height:60px; }
+  .preview-title { font-weight:700; font-size:.8rem; color:#1a1a2e; margin-bottom:.4rem; text-transform:uppercase; letter-spacing:.05em; }
+  .preview-mods { display:flex; flex-wrap:wrap; gap:.4rem; margin-bottom:.4rem; }
+  .preview-badge { background:#1a1a2e; color:#e8b86d; border-radius:3px; padding:.1rem .45rem; font-size:.72rem; font-weight:700; }
+  .preview-badge.neg { background:#8b1a1a; color:#fff; }
+  .preview-desc { color:#666; font-size:.75rem; line-height:1.4; }
+
+  /* Formset classes */
+  .classe-row { display:grid; grid-template-columns:1fr 80px 32px; gap:.5rem; align-items:center; margin-bottom:.5rem; }
+  .classe-row select, .classe-row input[type=number] { border:1px solid #ccc; border-radius:4px; padding:.35rem .5rem; font-size:.9rem; }
+  .btn-del { width:28px; height:28px; background:#f8d7da; border:1px solid #f5c6cb; border-radius:4px; cursor:pointer; color:#721c24; font-size:1rem; display:flex; align-items:center; justify-content:center; }
+  .btn-del:hover { background:#f5c6cb; }
+
+  /* Recursos */
+  .recurso-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:.75rem; }
+  .recurso-box { border:2px solid #1a1a2e; border-radius:6px; text-align:center; overflow:hidden; }
+  .recurso-name { background:#1a1a2e; color:#e8b86d; font-size:.7rem; font-weight:700; letter-spacing:.08em; padding:.3rem; text-transform:uppercase; }
+  .recurso-input { display:flex; align-items:center; justify-content:center; gap:.3rem; padding:.5rem; }
+  .recurso-input input { width:60px; border:1px solid #ccc; border-radius:4px; padding:.3rem; text-align:center; font-size:1rem; font-weight:700; }
+  .recurso-preview { font-size:.75rem; color:#888; padding:.1rem .4rem .4rem; text-align:center; }
+</style>
+
+<div class="ficha-form"
+     x-data="fichaForm({{ initial_attrs }}, {{ racas_json }}, {{ classes_json }}, {{ is_new|yesno:'true,false' }}, '{{ initial_raca_id|default:'' }}')"
+     x-init="init()">
+
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;">
+    <h1 style="margin:0;font-size:1.4rem">{% if is_new %}Novo Personagem{% else %}Editar {{ object.nome }}{% endif %}</h1>
+    <a href="{% url 'personagens:dashboard' %}" class="btn btn-secondary btn-sm">← Voltar</a>
+  </div>
+
+  <form method="post" id="ficha-form">
+    {% csrf_token %}
+
+    <!-- IDENTIFICAÇÃO -->
+    <div class="ficha-section">
+      <div class="ficha-section-header">Identificação</div>
+      <div class="ficha-section-body">
+        <div class="ficha-grid-3" style="margin-bottom:.75rem">
+          <div class="field-group" style="grid-column:1/3">
+            <label>Nome do Personagem</label>
+            {{ form.nome }}{{ form.nome.errors }}
+          </div>
+          <div class="field-group">
+            <label>Divindade</label>
+            {{ form.divindade }}{{ form.divindade.errors }}
+          </div>
+        </div>
+        <div class="ficha-grid-2">
+          <!-- Raça -->
+          <div>
+            <div class="field-group" style="margin-bottom:.5rem">
+              <label>Raça</label>
+              <select name="raca" id="id_raca" @change="selecionarRaca($event.target.value)">
+                <option value="">— Escolha uma raça —</option>
+                {% for r in form.raca.field.queryset %}
+                <option value="{{ r.pk }}" {% if form.raca.value == r.pk|stringformat:"s" %}selected{% endif %}>{{ r.nome }}</option>
+                {% endfor %}
+              </select>
+              {{ form.raca.errors }}
+            </div>
+            <div class="preview-box" x-show="racaSelecionada">
+              <div class="preview-title" x-text="racaSelecionada?.nome"></div>
+              <div class="preview-mods">
+                <template x-for="[attr, val] in modRacaLista()" :key="attr">
+                  <span :class="val > 0 ? 'preview-badge' : 'preview-badge neg'" x-text="nomeAttr(attr) + ' ' + (val > 0 ? '+' : '') + val"></span>
+                </template>
+                <template x-if="racaSelecionada?.deslocamento !== 9">
+                  <span class="preview-badge" x-text="'Deslocamento ' + racaSelecionada?.deslocamento + 'm'"></span>
+                </template>
+              </div>
+              <div class="preview-desc" x-text="racaSelecionada?.descricao?.substring(0, 150) + '...'"></div>
+            </div>
+            <div class="preview-box" x-show="!racaSelecionada" style="color:#aaa;font-style:italic;display:flex;align-items:center;">
+              Selecione uma raça para ver os bônus
+            </div>
+          </div>
+          <!-- Origem -->
+          <div>
+            <div class="field-group">
+              <label>Origem</label>
+              {{ form.origem }}{{ form.origem.errors }}
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
-    <div class="form-row">
-      <div class="form-group"><label>Raça</label>{{ form.raca }}{{ form.raca.errors }}</div>
-      <div class="form-group"><label>Origem</label>{{ form.origem }}{{ form.origem.errors }}</div>
-      <div class="form-group"><label>Divindade</label>{{ form.divindade }}{{ form.divindade.errors }}</div>
+
+    <!-- CLASSE & NÍVEL -->
+    <div class="ficha-section">
+      <div class="ficha-section-header">Classe &amp; Nível</div>
+      <div class="ficha-section-body ficha-grid-2">
+        <div>
+          {{ niveis_formset.management_form }}
+          {% for nf in niveis_formset %}
+          <div class="classe-row">
+            <div>{{ nf.classe }}{{ nf.id }}</div>
+            <div>{{ nf.nivel }}</div>
+            <div>{{ nf.DELETE }}</div>
+          </div>
+          {% endfor %}
+          {% if niveis_formset.non_form_errors %}<p style="color:#c00;font-size:.85rem">{{ niveis_formset.non_form_errors }}</p>{% endif %}
+        </div>
+        <div>
+          <div class="preview-box" x-show="classeSelecionada">
+            <div class="preview-title" x-text="classeSelecionada?.nome"></div>
+            <div class="preview-mods">
+              <span class="preview-badge" x-text="'PV: ' + classeSelecionada?.pv_inicial + '+CON (nv1), +' + classeSelecionada?.pv_por_nivel + '+CON/nv'"></span>
+              <span class="preview-badge" x-text="'PM: ' + classeSelecionada?.pm_por_nivel + '/nv'"></span>
+              <span class="preview-badge" x-text="classeSelecionada?.qtd_pericias_treinadas + ' perícias'"></span>
+            </div>
+            <div class="preview-mods" style="margin-top:.3rem">
+              <span class="preview-badge" style="background:#2a5a2a">PV 1º nível: <span x-text="pvPreview()"></span></span>
+              <span class="preview-badge" style="background:#2a5a2a">PM 1º nível: <span x-text="classeSelecionada?.pm_por_nivel"></span></span>
+            </div>
+            <div class="preview-desc" style="margin-top:.4rem" x-text="classeSelecionada?.descricao"></div>
+          </div>
+          <div class="preview-box" x-show="!classeSelecionada" style="color:#aaa;font-style:italic;display:flex;align-items:center;">
+            Selecione uma classe ao lado para ver as informações
+          </div>
+        </div>
+      </div>
     </div>
-  </div>
 
-  <div class="card">
-    <h3>Atributos</h3>
-    <div class="form-row">
-      <div class="form-group"><label>Força</label>{{ form.forca }}{{ form.forca.errors }}</div>
-      <div class="form-group"><label>Destreza</label>{{ form.destreza }}{{ form.destreza.errors }}</div>
-      <div class="form-group"><label>Constituição</label>{{ form.constituicao }}{{ form.constituicao.errors }}</div>
-      <div class="form-group"><label>Inteligência</label>{{ form.inteligencia }}{{ form.inteligencia.errors }}</div>
-      <div class="form-group"><label>Sabedoria</label>{{ form.sabedoria }}{{ form.sabedoria.errors }}</div>
-      <div class="form-group"><label>Carisma</label>{{ form.carisma }}{{ form.carisma.errors }}</div>
+    <!-- ATRIBUTOS -->
+    <div class="ficha-section">
+      <div class="ficha-section-header">Atributos — Distribuição por Pontos</div>
+      <div class="ficha-section-body">
+
+        <!-- Barra de pontos -->
+        <div class="pontos-bar">
+          <div>
+            <div class="pontos-label">Pontos restantes</div>
+            <div class="pontos-count" :class="pontosRestantes < 0 ? 'over' : 'ok'" x-text="pontosRestantes"></div>
+          </div>
+          <div class="pontos-pip">
+            <template x-for="i in 20">
+              <span :class="i <= pontosGastos ? 'pip-used' : 'pip-free'"></span>
+            </template>
+          </div>
+          <div class="pontos-total" style="margin-left:auto;font-size:.8rem;color:#888">
+            <div>Mín. base: 8 | Máx. base: 18</div>
+            <div>Custo: 8=–2 · 9=–1 · 10=0 · 11=1 · 12=2 · 13=3 · 14=4 · 15=6 · 16=8 · 17=11 · 18=14</div>
+          </div>
+        </div>
+
+        <!-- Blocos de atributo -->
+        <div class="attr-grid">
+          <template x-for="attr in attrList" :key="attr.key">
+            <div class="attr-box">
+              <div class="attr-name" x-text="attr.sigla"></div>
+              <div class="attr-total" x-text="totalAttr(attr.key)"></div>
+              <div class="attr-mod" :class="modAttr(attr.key) > 0 ? 'pos' : modAttr(attr.key) < 0 ? 'neg' : 'zero'"
+                   x-text="(modAttr(attr.key) >= 0 ? '+' : '') + modAttr(attr.key)"></div>
+              <div class="attr-breakdown">
+                <span x-text="attrs[attr.key]" style="color:#333;font-weight:600"></span>
+                <template x-if="racaMod(attr.key) !== 0">
+                  <span x-text="' ' + (racaMod(attr.key) > 0 ? '+' : '') + racaMod(attr.key) + ' (raça)'" style="color:#8a6000"></span>
+                </template>
+              </div>
+              <div class="attr-controls">
+                <button type="button" class="attr-btn"
+                        :disabled="attrs[attr.key] <= 8"
+                        @click="diminuir(attr.key)">−</button>
+                <span class="base-val" x-text="attrs[attr.key]"></span>
+                <button type="button" class="attr-btn"
+                        :disabled="attrs[attr.key] >= 18 || proxCusto(attr.key) > pontosRestantes"
+                        @click="aumentar(attr.key)">+</button>
+              </div>
+              <div class="attr-cost">
+                <span x-text="'custo: ' + custoAtual(attr.key) + ' pt'"></span>
+              </div>
+              <!-- hidden inputs para o form Django -->
+              <input type="hidden" :name="attr.key" :value="attrs[attr.key]">
+            </div>
+          </template>
+        </div>
+
+      </div>
     </div>
-  </div>
 
-  <div class="card">
-    <h3>Classe(s) e Nível</h3>
-    {{ niveis_formset.management_form }}
-    <table>
-      <thead><tr><th>Classe</th><th style="width:80px">Nível</th><th style="width:60px">Remover</th></tr></thead>
-      <tbody>
-        {% for nf in niveis_formset %}
-        <tr>
-          <td>{{ nf.classe }}{{ nf.id }}</td>
-          <td>{{ nf.nivel }}</td>
-          <td style="text-align:center">{{ nf.DELETE }}</td>
-        </tr>
-        {% endfor %}
-      </tbody>
-    </table>
-    {% if niveis_formset.non_form_errors %}<p style="color:#c00">{{ niveis_formset.non_form_errors }}</p>{% endif %}
-  </div>
-
-  <div class="card">
-    <h3>Recursos</h3>
-    <div class="form-row">
-      <div class="form-group"><label>PV atual</label>{{ form.pv_atual }}{{ form.pv_atual.errors }}</div>
-      <div class="form-group"><label>PM atual</label>{{ form.pm_atual }}{{ form.pm_atual.errors }}</div>
-      <div class="form-group"><label>Dinheiro (TO)</label>{{ form.dinheiro }}{{ form.dinheiro.errors }}</div>
+    <!-- RECURSOS -->
+    <div class="ficha-section">
+      <div class="ficha-section-header">Recursos</div>
+      <div class="ficha-section-body">
+        <div class="recurso-grid">
+          <div class="recurso-box">
+            <div class="recurso-name">Pontos de Vida</div>
+            <div class="recurso-input">
+              <span style="font-size:.8rem;color:#888">Atual</span>
+              <input type="number" name="pv_atual" value="{{ form.pv_atual.value|default:'0' }}" style="width:70px">
+            </div>
+            <div class="recurso-preview" x-show="classeSelecionada">
+              Máx estimado (nv1): <strong x-text="pvPreview()"></strong>
+            </div>
+          </div>
+          <div class="recurso-box">
+            <div class="recurso-name">Pontos de Mana</div>
+            <div class="recurso-input">
+              <span style="font-size:.8rem;color:#888">Atual</span>
+              <input type="number" name="pm_atual" value="{{ form.pm_atual.value|default:'0' }}" style="width:70px">
+            </div>
+            <div class="recurso-preview" x-show="classeSelecionada">
+              Máx estimado (nv1): <strong x-text="classeSelecionada?.pm_por_nivel"></strong>
+            </div>
+          </div>
+          <div class="recurso-box">
+            <div class="recurso-name">Dinheiro (TO)</div>
+            <div class="recurso-input">
+              <input type="number" name="dinheiro" value="{{ form.dinheiro.value|default:'0.00' }}" step="0.01" style="width:100px">
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
-    <div class="form-group"><label>Anotações</label>{{ form.anotacoes }}{{ form.anotacoes.errors }}</div>
-  </div>
 
-  <div style="display:flex;gap:.75rem;">
-    <button type="submit" class="btn btn-primary">Salvar</button>
-    <a href="{% url 'personagens:dashboard' %}" class="btn btn-secondary">Cancelar</a>
-  </div>
-</form>
+    <!-- ANOTAÇÕES -->
+    <div class="ficha-section">
+      <div class="ficha-section-header">Anotações</div>
+      <div class="ficha-section-body">
+        {{ form.anotacoes }}
+      </div>
+    </div>
+
+    <div style="display:flex;gap:.75rem;margin-top:1rem">
+      <button type="submit" class="btn btn-primary">Salvar Personagem</button>
+      <a href="{% url 'personagens:dashboard' %}" class="btn btn-secondary">Cancelar</a>
+    </div>
+
+  </form>
+</div>
+
+<script>
+function fichaForm(initialAttrs, racasJson, classesJson, isNew, initialRacaId) {
+  return {
+    attrs: { ...initialAttrs },
+    racas: racasJson,
+    classes: classesJson,
+    racaSelecionada: null,
+    classeSelecionada: null,
+
+    CUSTO: {8:-2, 9:-1, 10:0, 11:1, 12:2, 13:3, 14:4, 15:6, 16:8, 17:11, 18:14},
+
+    attrList: [
+      {key:'forca',        sigla:'FOR', nome:'Força'},
+      {key:'destreza',     sigla:'DES', nome:'Destreza'},
+      {key:'constituicao', sigla:'CON', nome:'Constituição'},
+      {key:'inteligencia', sigla:'INT', nome:'Inteligência'},
+      {key:'sabedoria',    sigla:'SAB', nome:'Sabedoria'},
+      {key:'carisma',      sigla:'CAR', nome:'Carisma'},
+    ],
+
+    init() {
+      if (initialRacaId) this.selecionarRaca(initialRacaId);
+      // Watch classe selects in the formset
+      this._watchClasses();
+    },
+
+    _watchClasses() {
+      const update = () => {
+        const selects = document.querySelectorAll('[id^="id_nivelclasse_set-"][id$="-classe"]');
+        for (const sel of selects) {
+          if (sel.value) {
+            this.classeSelecionada = this.classes.find(c => c.id == sel.value) ?? null;
+            return;
+          }
+        }
+        this.classeSelecionada = null;
+      };
+      update();
+      document.addEventListener('change', e => {
+        if (e.target.id && e.target.id.includes('classe')) update();
+      });
+    },
+
+    selecionarRaca(id) {
+      this.racaSelecionada = this.racas.find(r => r.id == id) ?? null;
+    },
+
+    racaMod(attr) {
+      if (!this.racaSelecionada) return 0;
+      return this.racaSelecionada['mod_' + attr] ?? 0;
+    },
+
+    totalAttr(attr) {
+      return this.attrs[attr] + this.racaMod(attr);
+    },
+
+    modAttr(attr) {
+      return Math.floor((this.totalAttr(attr) - 10) / 2);
+    },
+
+    custoAtual(attr) {
+      return this.CUSTO[this.attrs[attr]] ?? 0;
+    },
+
+    proxCusto(attr) {
+      const v = this.attrs[attr];
+      return (this.CUSTO[v+1] ?? 99) - (this.CUSTO[v] ?? 0);
+    },
+
+    get pontosGastos() {
+      return Object.values(this.attrs).reduce((s, v) => s + (this.CUSTO[v] ?? 0), 0);
+    },
+
+    get pontosRestantes() {
+      return 20 - this.pontosGastos;
+    },
+
+    aumentar(attr) {
+      if (this.attrs[attr] >= 18) return;
+      if (this.proxCusto(attr) > this.pontosRestantes) return;
+      this.attrs[attr]++;
+    },
+
+    diminuir(attr) {
+      if (this.attrs[attr] <= 8) return;
+      this.attrs[attr]--;
+    },
+
+    pvPreview() {
+      if (!this.classeSelecionada) return '—';
+      const modCon = this.modAttr('constituicao');
+      return this.classeSelecionada.pv_inicial + modCon;
+    },
+
+    modRacaLista() {
+      if (!this.racaSelecionada) return [];
+      const keys = ['forca','destreza','constituicao','inteligencia','sabedoria','carisma'];
+      return keys
+        .map(k => [k, this.racaSelecionada['mod_' + k]])
+        .filter(([_, v]) => v !== 0);
+    },
+
+    nomeAttr(key) {
+      return {forca:'For', destreza:'Des', constituicao:'Con', inteligencia:'Int', sabedoria:'Sab', carisma:'Car'}[key];
+    },
+  }
+}
+</script>
 {% endblock %}
