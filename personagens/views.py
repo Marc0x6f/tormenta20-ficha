@@ -123,13 +123,15 @@ class PersonagemDetailView(LoginRequiredMixin, DetailView):
             mod_raca_carisma=raca.mod_carisma if raca else 0,
         )
 
-        niveis = list(p.niveis.select_related('classe').all())
+        niveis = list(p.niveis.select_related('classe').order_by('pk'))
         nivel_total = sum(nc.nivel for nc in niveis) or 1
+        pk_primaria = niveis[0].pk if niveis else None
 
         pv_max = sum(
             calcular_pv_maximo(
                 nc.classe.pv_inicial, nc.classe.pv_por_nivel,
                 nc.nivel, atrs.mod('constituicao'),
+                is_primaria=(nc.pk == pk_primaria),
             )
             for nc in niveis
         ) if niveis else 0

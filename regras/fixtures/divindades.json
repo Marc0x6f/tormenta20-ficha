@@ -1,0 +1,22 @@
+[
+  {"model": "regras.divindade", "pk": 1,  "fields": {"nome": "Aharadak",      "portfolio": "Energia: Negativa. Arma: Corrente de espinhos. Poderes concedidos: Afinidade com a Tormenta, Percepção Temporal, Rejeição Divina."}},
+  {"model": "regras.divindade", "pk": 2,  "fields": {"nome": "Allihanna",     "portfolio": "Energia: Positiva. Arma: Bordão. Poderes concedidos: Dedo Verde, Descanso Natural, Voz de Allihanna."}},
+  {"model": "regras.divindade", "pk": 3,  "fields": {"nome": "Arsenal",       "portfolio": "Energia: Negativa. Arma: Martelo de guerra. Poderes concedidos: Conjurar Arma, Coragem Total, Sangue de Ferro."}},
+  {"model": "regras.divindade", "pk": 4,  "fields": {"nome": "Azgher",        "portfolio": "Energia: Positiva. Arma: Cimitarra. Poderes concedidos: Espada Solar, Habitante do Deserto, Inimigo de Tenebra."}},
+  {"model": "regras.divindade", "pk": 5,  "fields": {"nome": "Hyninn",        "portfolio": "Energia: Qualquer. Arma: Adaga. Poderes concedidos: Farsa de Hyninn, Forma de Macaco, Golpista Divino."}},
+  {"model": "regras.divindade", "pk": 6,  "fields": {"nome": "Kallyadranoch", "portfolio": "Energia: Negativa. Arma: Lança. Poderes concedidos: Aura de Medo, Escamas Dracônicas, Servos do Dragão."}},
+  {"model": "regras.divindade", "pk": 7,  "fields": {"nome": "Khalmyr",       "portfolio": "Energia: Positiva. Arma: Espada longa. Poderes concedidos: Coragem Total, Dom da Verdade, Espada Justiceira."}},
+  {"model": "regras.divindade", "pk": 8,  "fields": {"nome": "Lena",          "portfolio": "Energia: Positiva. Arma: —. Poderes concedidos: Ataque Piedoso, Cura Gentil, Curandeira Perfeita."}},
+  {"model": "regras.divindade", "pk": 9,  "fields": {"nome": "Lin-Wu",        "portfolio": "Energia: Positiva. Arma: Katana. Poderes concedidos: Coragem Total, Kiai Divino, Mente Vazia."}},
+  {"model": "regras.divindade", "pk": 10, "fields": {"nome": "Marah",         "portfolio": "Energia: Positiva. Arma: —. Poderes concedidos: Aura de Paz, Palavras de Bondade, Talento Artístico."}},
+  {"model": "regras.divindade", "pk": 11, "fields": {"nome": "Megalokk",      "portfolio": "Energia: Negativa. Arma: Maça. Poderes concedidos: Olhar Amedrontador, Urro Divino, Voz de Megalokk."}},
+  {"model": "regras.divindade", "pk": 12, "fields": {"nome": "Nimb",          "portfolio": "Energia: Qualquer. Poderes concedidos: Poder Oculto, Sorte dos Loucos, Transmissão da Loucura."}},
+  {"model": "regras.divindade", "pk": 13, "fields": {"nome": "Oceano",        "portfolio": "Energia: Qualquer. Arma: Tridente. Poderes concedidos: Anfíbio, Arsenal das Profundezas, Mestre dos Mares."}},
+  {"model": "regras.divindade", "pk": 14, "fields": {"nome": "Tanna-Toh",     "portfolio": "Energia: Qualquer. Arma: Bordão. Poderes concedidos: Conhecimento Enciclopédico, Mente Analítica, Voz da Civilização."}},
+  {"model": "regras.divindade", "pk": 15, "fields": {"nome": "Tenebra",       "portfolio": "Energia: Negativa. Arma: Adaga. Poderes concedidos: Carícia Sombria, Manto da Penumbra, Visão nas Trevas."}},
+  {"model": "regras.divindade", "pk": 16, "fields": {"nome": "Thwor",         "portfolio": "Energia: Qualquer. Arma: Machado de guerra. Poderes concedidos: Fúria Divina, Olhar Amedrontador, Tropas Duyshidakk."}},
+  {"model": "regras.divindade", "pk": 17, "fields": {"nome": "Thyatis",       "portfolio": "Energia: Positiva. Arma: Espada longa. Poderes concedidos: Dom da Imortalidade, Dom da Profecia, Dom da Verdade."}},
+  {"model": "regras.divindade", "pk": 18, "fields": {"nome": "Sszzaas",       "portfolio": "Energia: Negativa. Arma: Adaga. Poderes concedidos: Astúcia da Serpente, Presas de Sszzaas, Sangue Ofídico."}},
+  {"model": "regras.divindade", "pk": 19, "fields": {"nome": "Valkaria",      "portfolio": "Energia: Positiva. Arma: Mangual. Poderes concedidos: Armas da Ambição, Coragem Total, Liberdade Divina."}},
+  {"model": "regras.divindade", "pk": 20, "fields": {"nome": "Wynna",         "portfolio": "Energia: Qualquer. Arma: Adaga. Poderes concedidos: Bênção do Mana, Centelha Mágica, Escudo Mágico, Teurgista Místico."}}
+]

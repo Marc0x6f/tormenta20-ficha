@@ -2,89 +2,181 @@
   {
     "model": "regras.raca", "pk": 1,
     "fields": {
-      "nome": "Humano",
-      "tamanho": "Médio", "deslocamento": 9,
+      "nome": "Humano", "tamanho": "Médio", "deslocamento": 9,
       "mod_forca": 0, "mod_destreza": 0, "mod_constituicao": 0,
       "mod_inteligencia": 0, "mod_sabedoria": 0, "mod_carisma": 0,
       "poderes_raciais": [],
-      "descricao": "+2 em três atributos diferentes à escolha. Versátil: treinado em duas perícias a escolha (pode trocar uma por um poder geral)."
+      "descricao": "+2 em três atributos diferentes à escolha. Versátil: treinado em duas perícias à escolha (pode trocar uma por um poder geral)."
     }
   },
   {
     "model": "regras.raca", "pk": 2,
     "fields": {
-      "nome": "Anão",
-      "tamanho": "Médio", "deslocamento": 6,
+      "nome": "Anão", "tamanho": "Médio", "deslocamento": 6,
       "mod_forca": 0, "mod_destreza": -2, "mod_constituicao": 4,
       "mod_inteligencia": 0, "mod_sabedoria": 2, "mod_carisma": 0,
       "poderes_raciais": [],
-      "descricao": "Con +4, Sab +2, Des -2. Deslocamento 6m (não reduzido por armadura). Visão no escuro. +3 PV no 1º nível, +1 por nível. Armas anãs são simples, +2 no ataque com elas."
+      "descricao": "Con +4, Sab +2, Des -2. Deslocamento 6m (não reduzido por armadura). Visão no escuro. +3 PV no 1º nível, +1 PV por nível. Armas anãs (machados, martelos, marretas, picaretas) são simples; +2 em ataques com elas."
     }
   },
   {
     "model": "regras.raca", "pk": 3,
     "fields": {
-      "nome": "Dahllan",
-      "tamanho": "Médio", "deslocamento": 9,
+      "nome": "Dahllan", "tamanho": "Médio", "deslocamento": 9,
       "mod_forca": 0, "mod_destreza": 2, "mod_constituicao": 0,
       "mod_inteligencia": -2, "mod_sabedoria": 4, "mod_carisma": 0,
       "poderes_raciais": [],
-      "descricao": "Sab +4, Des +2, Int -2. Pode lançar Controlar Plantas (Sab). Armadura de Allihanna: 1 PM → +2 Defesa até fim da cena. Empatia Selvagem: comunica com animais."
+      "descricao": "Sab +4, Des +2, Int -2. Somente femininas. Pode lançar Controlar Plantas (Sab). Armadura de Allihanna: ação de movimento + 1 PM → +2 Defesa até fim da cena. Empatia Selvagem: comunica-se com animais via Adestramento."
     }
   },
   {
     "model": "regras.raca", "pk": 4,
     "fields": {
-      "nome": "Elfo",
-      "tamanho": "Médio", "deslocamento": 12,
+      "nome": "Elfo", "tamanho": "Médio", "deslocamento": 12,
       "mod_forca": 0, "mod_destreza": 2, "mod_constituicao": -2,
       "mod_inteligencia": 4, "mod_sabedoria": 0, "mod_carisma": 0,
       "poderes_raciais": [],
-      "descricao": "Int +4, Des +2, Con -2. Deslocamento 12m. +1 PM por nível. Visão na penumbra. +2 em Misticismo e Percepção."
+      "descricao": "Int +4, Des +2, Con -2. Deslocamento 12m. Herança Feérica: +1 PM por nível. Visão na penumbra. +2 em Misticismo e Percepção."
     }
   },
   {
     "model": "regras.raca", "pk": 5,
     "fields": {
-      "nome": "Goblin",
-      "tamanho": "Pequeno", "deslocamento": 9,
+      "nome": "Goblin", "tamanho": "Pequeno", "deslocamento": 9,
       "mod_forca": 0, "mod_destreza": 4, "mod_constituicao": 0,
       "mod_inteligencia": 2, "mod_sabedoria": 0, "mod_carisma": -2,
       "poderes_raciais": [],
-      "descricao": "Des +4, Int +2, Car -2. Tamanho Pequeno. Visão no escuro, escalar igual ao deslocamento. +2 em Fortitude. Recuperação de PV/PM mínima igual ao nível."
+      "descricao": "Des +4, Int +2, Car -2. Tamanho Pequeno (deslocamento mantido em 9m). Visão no escuro, escalar igual ao deslocamento terrestre. +2 em Fortitude. Recuperação de PV/PM nunca inferior ao nível."
     }
   },
   {
     "model": "regras.raca", "pk": 6,
     "fields": {
-      "nome": "Lefou",
-      "tamanho": "Médio", "deslocamento": 9,
+      "nome": "Lefou", "tamanho": "Médio", "deslocamento": 9,
       "mod_forca": 0, "mod_destreza": 0, "mod_constituicao": 0,
       "mod_inteligencia": 0, "mod_sabedoria": 0, "mod_carisma": -2,
       "poderes_raciais": [],
-      "descricao": "+2 em três atributos diferentes (exceto Car), Car -2. Cria da Tormenta: tipo monstro, +5 em resistências contra lefeu/Tormenta. Deformidade: +2 em duas perícias."
+      "descricao": "+2 em três atributos diferentes (exceto Car), Car -2. Tamanho e deslocamento variam conforme raça dos pais. Cria da Tormenta: tipo monstro, +5 em resistências contra efeitos de lefeu/Tormenta. Deformidade: +2 em duas perícias à escolha."
     }
   },
   {
     "model": "regras.raca", "pk": 7,
     "fields": {
-      "nome": "Minotauro",
-      "tamanho": "Médio", "deslocamento": 9,
+      "nome": "Minotauro", "tamanho": "Grande", "deslocamento": 9,
       "mod_forca": 4, "mod_destreza": 0, "mod_constituicao": 2,
       "mod_inteligencia": 0, "mod_sabedoria": -2, "mod_carisma": 0,
       "poderes_raciais": [],
-      "descricao": "For +4, Con +2, Sab -2. Chifres: ataque 1d6, pode gastar 1 PM por ataque extra. Couro Rígido: +1 Defesa. Faro: não fica desprevenido. Medo de Altura: abalado adjacente a quedas de 3m+."
+      "descricao": "For +4, Con +2, Sab -2. Tamanho Grande. Chifres: ataque natural 1d6 (crítico x2, perfuração); gasta 1 PM por ataque extra. Couro Rígido: +1 Defesa. Faro: não fica desprevenido; camuflagem (não total) contra inimigos que não vê. Medo de Altura: abalado adjacente a quedas de 3m+."
     }
   },
   {
     "model": "regras.raca", "pk": 8,
     "fields": {
-      "nome": "Qareen",
-      "tamanho": "Médio", "deslocamento": 9,
+      "nome": "Qareen", "tamanho": "Médio", "deslocamento": 9,
       "mod_forca": 0, "mod_destreza": 0, "mod_constituicao": 0,
       "mod_inteligencia": 2, "mod_sabedoria": -2, "mod_carisma": 4,
       "poderes_raciais": [],
-      "descricao": "Car +4, Int +2, Sab -2. Desejos: -1 PM em magias lançadas atendendo pedidos. Resistência Elemental 10 (tipo à escolha). Tatuagem Mística: lança 1 magia de 1º círculo (Car)."
+      "descricao": "Car +4, Int +2, Sab -2. Desejos: -1 PM em magias lançadas atendendo pedido desde o último turno. Resistência Elemental 10 (tipo à escolha). Tatuagem Mística: pode lançar uma magia de 1º círculo à escolha (Car)."
+    }
+  },
+  {
+    "model": "regras.raca", "pk": 9,
+    "fields": {
+      "nome": "Golem", "tamanho": "Médio", "deslocamento": 6,
+      "mod_forca": 4, "mod_destreza": 0, "mod_constituicao": 2,
+      "mod_inteligencia": 0, "mod_sabedoria": 0, "mod_carisma": -2,
+      "poderes_raciais": [],
+      "descricao": "For +4, Con +2, Car -2. Deslocamento 6m. Sem Origem (não escolhe origem). Canalizar Reparos: ação completa, gasta PM → recupera 5 PV por PM. Chassi Metálico: +5 Defesa, -2 penalidade de armadura, conta como armadura leve. Criatura Artificial: tipo construto; imune a doenças, fadiga, sangramento, venenos; não respira/come/dorme; não recupera PV por descanso. Espírito Elemental: imune e absorve dano de um tipo de energia."
+    }
+  },
+  {
+    "model": "regras.raca", "pk": 10,
+    "fields": {
+      "nome": "Hynne", "tamanho": "Pequeno", "deslocamento": 6,
+      "mod_forca": -2, "mod_destreza": 4, "mod_constituicao": 0,
+      "mod_inteligencia": 0, "mod_sabedoria": 0, "mod_carisma": 2,
+      "poderes_raciais": [],
+      "descricao": "Des +4, Car +2, For -2. Tamanho Pequeno, deslocamento 6m. Arremessador: dano aumenta um passo com fundas e armas de arremesso. +2 Enganação; usa DES para Atletismo. Sorte Salvadora: gasta 1 PM para rolar novamente um teste de resistência."
+    }
+  },
+  {
+    "model": "regras.raca", "pk": 11,
+    "fields": {
+      "nome": "Kliren", "tamanho": "Médio", "deslocamento": 9,
+      "mod_forca": -2, "mod_destreza": 0, "mod_constituicao": 0,
+      "mod_inteligencia": 4, "mod_sabedoria": 0, "mod_carisma": 2,
+      "poderes_raciais": [],
+      "descricao": "Int +4, Car +2, For -2. Híbrido: treinado em 1 perícia à escolha. Lógica Gnômica: gasta 2 PM para substituir mod de atributo por INT em qualquer teste. Ossos Frágeis: +1 dano por dado de impacto. Vanguardista: proficiência com armas de fogo; +2 em um Ofício à escolha."
+    }
+  },
+  {
+    "model": "regras.raca", "pk": 12,
+    "fields": {
+      "nome": "Medusa", "tamanho": "Médio", "deslocamento": 9,
+      "mod_forca": 0, "mod_destreza": 2, "mod_constituicao": 0,
+      "mod_inteligencia": 0, "mod_sabedoria": 0, "mod_carisma": 4,
+      "poderes_raciais": [],
+      "descricao": "Car +4, Des +2. Cria de Megalokk: tipo monstro. Natureza Venenosa: resistência a veneno 5; ação de movimento + 1 PM → envenena arma (1d12 dano de veneno adicional). Olhar Atordoante: ação de movimento + 1 PM → Fortitude (CD Car) ou atordoado por 1 rodada."
+    }
+  },
+  {
+    "model": "regras.raca", "pk": 13,
+    "fields": {
+      "nome": "Osteon", "tamanho": "Médio", "deslocamento": 9,
+      "mod_forca": 0, "mod_destreza": 0, "mod_constituicao": -2,
+      "mod_inteligencia": 0, "mod_sabedoria": 0, "mod_carisma": 0,
+      "poderes_raciais": [],
+      "descricao": "+2 em três atributos diferentes (exceto Con), Con -2. Armadura Óssea: resistência a corte, frio e perfuração 5. Memória Póstuma: treinado em 1 perícia ou 1 poder geral. Natureza Esquelética: tipo morto-vivo; imune a doenças, fadiga, sangramento, venenos; magias de cura causam dano; dano de trevas cura PV. Preço da Não Vida: precisa de 8h sob estrelas ou no subterrâneo para recuperar PV/PM."
+    }
+  },
+  {
+    "model": "regras.raca", "pk": 14,
+    "fields": {
+      "nome": "Sereia/Tritão", "tamanho": "Médio", "deslocamento": 9,
+      "mod_forca": 0, "mod_destreza": 0, "mod_constituicao": 0,
+      "mod_inteligencia": 0, "mod_sabedoria": 0, "mod_carisma": 0,
+      "poderes_raciais": [],
+      "descricao": "+2 em três atributos diferentes à escolha. Canção dos Mares: pode lançar 2 das magias (Amedrontar, Comandar, Despedaçar, Enfeitiçar, Hipnotismo, Sono) com Car. Mestre do Tridente: tridente é arma simples; dano com lanças e tridentes aumenta um passo. Transformação Anfíbia: respira na água, natação 12m; sem água por 1+ dia não recupera PM."
+    }
+  },
+  {
+    "model": "regras.raca", "pk": 15,
+    "fields": {
+      "nome": "Sílfide", "tamanho": "Minúsculo", "deslocamento": 9,
+      "mod_forca": -4, "mod_destreza": 4, "mod_constituicao": 0,
+      "mod_inteligencia": 0, "mod_sabedoria": 0, "mod_carisma": 2,
+      "poderes_raciais": [],
+      "descricao": "Des +4, Car +2, For -4. Tamanho Minúsculo. Asas de Borboleta: flutua 1,5m do chão (deslocamento 9m); ignora terreno difícil; imune a dano por queda; gasta 1 PM/rodada para voar 12m. Espírito da Natureza: tipo espírito; visão na penumbra; fala com animais. Magia das Fadas: 2 das magias (Criar Ilusão, Enfeitiçar, Luz, Sono) com Car."
+    }
+  },
+  {
+    "model": "regras.raca", "pk": 16,
+    "fields": {
+      "nome": "Suraggel (Aggelus)", "tamanho": "Médio", "deslocamento": 9,
+      "mod_forca": 0, "mod_destreza": 0, "mod_constituicao": 0,
+      "mod_inteligencia": 0, "mod_sabedoria": 4, "mod_carisma": 2,
+      "poderes_raciais": [],
+      "descricao": "Sab +4, Car +2. Herança Divina: tipo espírito; visão no escuro. Luz Sagrada: +2 Diplomacia e Intuição; pode lançar Luz (divina, Car)."
+    }
+  },
+  {
+    "model": "regras.raca", "pk": 17,
+    "fields": {
+      "nome": "Suraggel (Sulfure)", "tamanho": "Médio", "deslocamento": 9,
+      "mod_forca": 0, "mod_destreza": 4, "mod_constituicao": 0,
+      "mod_inteligencia": 2, "mod_sabedoria": 0, "mod_carisma": 0,
+      "poderes_raciais": [],
+      "descricao": "Des +4, Int +2. Herança Divina: tipo espírito; visão no escuro. Sombras Profanas: +2 Enganação e Furtividade; pode lançar Escuridão (Int)."
+    }
+  },
+  {
+    "model": "regras.raca", "pk": 18,
+    "fields": {
+      "nome": "Trog", "tamanho": "Médio", "deslocamento": 9,
+      "mod_forca": 2, "mod_destreza": 0, "mod_constituicao": 4,
+      "mod_inteligencia": -2, "mod_sabedoria": 0, "mod_carisma": 0,
+      "poderes_raciais": [],
+      "descricao": "Con +4, For +2, Int -2. Mau Cheiro: ação padrão + 2 PM → Fortitude (CD Con) ou enjoado por 1d6 rodadas em alcance curto. Mordida: ataque natural 1d6 (crítico x2); gasta 1 PM por ataque extra. Reptiliano: tipo monstro; visão no escuro; +1 Defesa; +5 Furtividade sem armadura. Sangue Frio: +1 dano por dado de frio sofrido."
     }
   }
 ]

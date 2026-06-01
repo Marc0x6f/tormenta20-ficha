@@ -98,13 +98,17 @@ def calcular_pv_maximo(
     pv_por_nivel: int,
     nivel: int,
     mod_con: int,
+    is_primaria: bool = True,
 ) -> int:
     """
-    PV máximo por classe = pv_inicial + pv_por_nivel * (nivel - 1) + mod_con * nivel.
-    Em multiclasse, os PV de cada classe são somados.
-    Nota: ao adquirir o 1º nível numa classe secundária, usa pv_por_nivel (não pv_inicial).
+    PV máximo por classe (T20 Cap.1):
+    - Classe primária:    pv_inicial + pv_por_nivel * (nivel-1) + mod_con * nivel
+    - Classe secundária:  pv_por_nivel * nivel + mod_con * nivel
+    Em multiclasse, somar o resultado de cada NivelClasse.
     """
-    return pv_inicial_classe + pv_por_nivel * (nivel - 1) + mod_con * nivel
+    if is_primaria:
+        return pv_inicial_classe + pv_por_nivel * (nivel - 1) + mod_con * nivel
+    return pv_por_nivel * nivel + mod_con * nivel
 
 
 def calcular_pm_maximo(pm_por_nivel: int, nivel: int) -> int:
