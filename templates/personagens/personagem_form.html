@@ -4,98 +4,103 @@
 {% block content %}
 <style>
   .ficha-form { max-width: 1100px; margin: 0 auto; }
-  .ficha-section { background:#fff; border:2px solid #1a1a2e; border-radius:6px; margin-bottom:1rem; }
-  .ficha-section-header { background:#1a1a2e; color:#e8b86d; padding:.4rem 1rem; font-weight:700; font-size:.85rem; letter-spacing:.08em; text-transform:uppercase; border-radius:3px 3px 0 0; }
-  .ficha-section-body { padding:1rem; }
-  .ficha-grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
-  .ficha-grid-3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:1rem; }
-  .field-group { display:flex; flex-direction:column; gap:.25rem; }
-  .field-group label { font-size:.75rem; font-weight:700; text-transform:uppercase; color:#555; letter-spacing:.05em; }
-  .field-group input, .field-group select, .field-group textarea { border:1px solid #ccc; border-radius:4px; padding:.4rem .6rem; font-size:.95rem; width:100%; }
-  .field-group select:focus, .field-group input:focus { outline:none; border-color:#1a1a2e; box-shadow:0 0 0 2px rgba(26,26,46,.15); }
+  .fs { background:#fff; border:2px solid #1a1a2e; border-radius:6px; margin-bottom:1rem; }
+  .fs-h { background:#1a1a2e; color:#e8b86d; padding:.4rem 1rem; font-weight:700; font-size:.8rem; letter-spacing:.08em; text-transform:uppercase; border-radius:3px 3px 0 0; display:flex; justify-content:space-between; align-items:center; }
+  .fs-b { padding:1rem; }
+  .g2 { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+  .g3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:1rem; }
+  .fg { display:flex; flex-direction:column; gap:.2rem; }
+  .fg label { font-size:.72rem; font-weight:700; text-transform:uppercase; color:#555; letter-spacing:.05em; }
+  .fg input, .fg select, .fg textarea { border:1px solid #ccc; border-radius:4px; padding:.4rem .6rem; font-size:.9rem; width:100%; }
+  .fg select:focus, .fg input:focus { outline:none; border-color:#1a1a2e; }
+
+  /* Preview boxes */
+  .pv-box { background:#f8f4e8; border:1px solid #e8b86d; border-radius:5px; padding:.65rem .85rem; font-size:.8rem; min-height:60px; }
+  .pv-title { font-weight:700; font-size:.75rem; color:#1a1a2e; text-transform:uppercase; letter-spacing:.05em; margin-bottom:.35rem; }
+  .pv-badges { display:flex; flex-wrap:wrap; gap:.3rem; margin-bottom:.35rem; }
+  .badge { border-radius:3px; padding:.1rem .4rem; font-size:.7rem; font-weight:700; }
+  .badge-dark { background:#1a1a2e; color:#e8b86d; }
+  .badge-neg  { background:#7a1a1a; color:#fff; }
+  .badge-green{ background:#1a4a1a; color:#adf5ad; }
+  .badge-blue { background:#1a2a5a; color:#ade4f5; }
+  .badge-gray { background:#eee; color:#555; }
+  .pv-desc { color:#666; font-size:.73rem; line-height:1.4; }
+  .pv-empty { color:#bbb; font-style:italic; }
 
   /* Atributos */
-  .attr-grid { display:grid; grid-template-columns:repeat(6,1fr); gap:.75rem; }
-  .attr-box { border:2px solid #1a1a2e; border-radius:6px; text-align:center; overflow:hidden; }
-  .attr-name { background:#1a1a2e; color:#e8b86d; font-size:.7rem; font-weight:700; letter-spacing:.08em; padding:.3rem; text-transform:uppercase; }
-  .attr-total { font-size:2rem; font-weight:900; color:#1a1a2e; line-height:1; padding:.4rem 0 .1rem; }
-  .attr-mod  { font-size:1rem; font-weight:700; padding:.1rem 0 .3rem; }
-  .attr-mod.pos { color:#2a7a2a; }
-  .attr-mod.neg { color:#c00; }
-  .attr-mod.zero { color:#666; }
-  .attr-breakdown { font-size:.72rem; color:#888; padding:.2rem .4rem; border-top:1px solid #eee; background:#fafafa; min-height:1.6rem; }
-  .attr-controls { display:flex; align-items:center; justify-content:center; gap:.5rem; padding:.5rem .4rem; border-top:1px solid #eee; }
-  .attr-controls .base-val { font-size:1.1rem; font-weight:700; min-width:2rem; text-align:center; }
-  .attr-btn { width:26px; height:26px; border:2px solid #1a1a2e; border-radius:4px; background:#fff; cursor:pointer; font-size:1rem; font-weight:700; color:#1a1a2e; display:flex; align-items:center; justify-content:center; transition:.15s; }
-  .attr-btn:hover:not(:disabled) { background:#1a1a2e; color:#fff; }
-  .attr-btn:disabled { border-color:#ccc; color:#ccc; cursor:not-allowed; }
-  .attr-cost { font-size:.68rem; color:#888; text-align:center; padding:.2rem 0 .4rem; }
+  .attr-grid { display:grid; grid-template-columns:repeat(6,1fr); gap:.6rem; }
+  .attr-box { border:2px solid #1a1a2e; border-radius:5px; text-align:center; }
+  .attr-name { background:#1a1a2e; color:#e8b86d; font-size:.68rem; font-weight:700; letter-spacing:.1em; padding:.25rem; }
+  .attr-total { font-size:1.8rem; font-weight:900; color:#1a1a2e; line-height:1.1; padding:.3rem 0 .05rem; }
+  .attr-mod  { font-size:.95rem; font-weight:700; padding:.05rem 0 .15rem; }
+  .pos { color:#2a7a2a; } .neg { color:#c00; } .zero { color:#888; }
+  .attr-breakdown { font-size:.68rem; color:#999; padding:.15rem .3rem; border-top:1px solid #eee; background:#fafafa; min-height:1.4rem; }
+  .attr-ctrl { display:flex; align-items:center; justify-content:center; gap:.4rem; padding:.45rem .3rem; border-top:1px solid #eee; }
+  .attr-base { font-size:1rem; font-weight:700; min-width:1.8rem; text-align:center; }
+  .a-btn { width:24px; height:24px; border:2px solid #1a1a2e; border-radius:3px; background:#fff; cursor:pointer; font-size:.95rem; font-weight:700; color:#1a1a2e; line-height:1; }
+  .a-btn:hover:not(:disabled) { background:#1a1a2e; color:#fff; }
+  .a-btn:disabled { border-color:#ddd; color:#ddd; cursor:not-allowed; }
+  .attr-custo { font-size:.65rem; color:#999; text-align:center; padding:.15rem 0 .3rem; }
 
-  /* Pontos */
-  .pontos-bar { display:flex; align-items:center; gap:1rem; margin-bottom:1rem; padding:.6rem 1rem; background:#f8f8f8; border:1px solid #ddd; border-radius:6px; }
-  .pontos-label { font-size:.8rem; font-weight:700; text-transform:uppercase; color:#555; }
-  .pontos-count { font-size:1.6rem; font-weight:900; }
-  .pontos-count.ok { color:#2a7a2a; }
-  .pontos-count.over { color:#c00; }
-  .pontos-total { font-size:.9rem; color:#888; }
-  .pontos-pip { display:flex; gap:3px; flex-wrap:wrap; }
-  .pontos-pip span { width:12px; height:12px; border-radius:2px; display:inline-block; }
-  .pip-used { background:#1a1a2e; }
-  .pip-free { background:#ddd; }
+  /* Pontos bar */
+  .pts-bar { display:flex; align-items:center; gap:.75rem; padding:.55rem .85rem; background:#f0f0f0; border:1px solid #ddd; border-radius:5px; margin-bottom:.85rem; }
+  .pts-num { font-size:1.5rem; font-weight:900; min-width:2rem; }
+  .pts-pips { display:flex; gap:3px; flex-wrap:wrap; }
+  .pip { width:11px; height:11px; border-radius:2px; display:inline-block; }
+  .pip-on { background:#1a1a2e; } .pip-off { background:#ccc; }
+  .pts-info { margin-left:auto; font-size:.68rem; color:#999; line-height:1.5; }
 
-  /* Prévia raça/classe */
-  .preview-box { background:#f8f4e8; border:1px solid #e8b86d; border-radius:6px; padding:.75rem 1rem; font-size:.82rem; color:#444; min-height:60px; }
-  .preview-title { font-weight:700; font-size:.8rem; color:#1a1a2e; margin-bottom:.4rem; text-transform:uppercase; letter-spacing:.05em; }
-  .preview-mods { display:flex; flex-wrap:wrap; gap:.4rem; margin-bottom:.4rem; }
-  .preview-badge { background:#1a1a2e; color:#e8b86d; border-radius:3px; padding:.1rem .45rem; font-size:.72rem; font-weight:700; }
-  .preview-badge.neg { background:#8b1a1a; color:#fff; }
-  .preview-desc { color:#666; font-size:.75rem; line-height:1.4; }
+  /* Perícias selection */
+  .per-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:.3rem; }
+  .per-item { display:flex; align-items:center; gap:.5rem; padding:.3rem .5rem; border:1px solid #e0e0e0; border-radius:4px; cursor:pointer; font-size:.82rem; transition:.1s; }
+  .per-item:hover { border-color:#1a1a2e; background:#f8f4e8; }
+  .per-item.selected { border-color:#1a1a2e; background:#f0eddb; }
+  .per-item.disabled { opacity:.4; cursor:not-allowed; }
+  .per-atr { font-size:.65rem; font-weight:700; color:#888; margin-left:auto; }
+  .per-counter { font-size:.85rem; font-weight:700; padding:.2rem .6rem; border-radius:4px; }
+  .per-counter.ok { background:#d4edda; color:#155724; }
+  .per-counter.over { background:#f8d7da; color:#721c24; }
+  .per-counter.under { background:#fff3cd; color:#856404; }
 
-  /* Formset classes */
-  .classe-row { display:grid; grid-template-columns:1fr 80px 32px; gap:.5rem; align-items:center; margin-bottom:.5rem; }
-  .classe-row select, .classe-row input[type=number] { border:1px solid #ccc; border-radius:4px; padding:.35rem .5rem; font-size:.9rem; }
-  .btn-del { width:28px; height:28px; background:#f8d7da; border:1px solid #f5c6cb; border-radius:4px; cursor:pointer; color:#721c24; font-size:1rem; display:flex; align-items:center; justify-content:center; }
-  .btn-del:hover { background:#f5c6cb; }
-
-  /* Recursos */
-  .recurso-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:.75rem; }
-  .recurso-box { border:2px solid #1a1a2e; border-radius:6px; text-align:center; overflow:hidden; }
-  .recurso-name { background:#1a1a2e; color:#e8b86d; font-size:.7rem; font-weight:700; letter-spacing:.08em; padding:.3rem; text-transform:uppercase; }
-  .recurso-input { display:flex; align-items:center; justify-content:center; gap:.3rem; padding:.5rem; }
-  .recurso-input input { width:60px; border:1px solid #ccc; border-radius:4px; padding:.3rem; text-align:center; font-size:1rem; font-weight:700; }
-  .recurso-preview { font-size:.75rem; color:#888; padding:.1rem .4rem .4rem; text-align:center; }
+  /* Classe row */
+  .cl-row { display:grid; grid-template-columns:1fr 80px 30px; gap:.4rem; align-items:center; margin-bottom:.4rem; }
+  .cl-row select, .cl-row input[type=number] { border:1px solid #ccc; border-radius:4px; padding:.35rem .5rem; font-size:.85rem; }
 </style>
 
 <div class="ficha-form"
-     x-data="fichaForm({{ initial_attrs }}, {{ racas_json }}, {{ classes_json }}, {{ is_new|yesno:'true,false' }}, '{{ initial_raca_id|default:'' }}')"
+     x-data="fichaForm({{ initial_attrs }}, {{ racas_json }}, {{ classes_json }}, {{ pericias_json }}, {{ origens_json }}, {{ divindades_json }}, {{ is_new|yesno:'true,false' }}, '{{ initial_raca_id|default:'' }}', '{{ initial_origem_id|default:'' }}', {{ initial_pericias }})"
      x-init="init()">
 
-  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;">
-    <h1 style="margin:0;font-size:1.4rem">{% if is_new %}Novo Personagem{% else %}Editar {{ object.nome }}{% endif %}</h1>
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.85rem">
+    <h1 style="margin:0;font-size:1.3rem">{% if is_new %}Novo Personagem{% else %}Editar {{ object.nome }}{% endif %}</h1>
     <a href="{% url 'personagens:dashboard' %}" class="btn btn-secondary btn-sm">← Voltar</a>
   </div>
 
   <form method="post" id="ficha-form">
     {% csrf_token %}
 
-    <!-- IDENTIFICAÇÃO -->
-    <div class="ficha-section">
-      <div class="ficha-section-header">Identificação</div>
-      <div class="ficha-section-body">
-        <div class="ficha-grid-3" style="margin-bottom:.75rem">
-          <div class="field-group" style="grid-column:1/3">
+    <!-- Inputs ocultos para atributos e perícias -->
+    <template x-for="attr in attrList" :key="attr.key">
+      <input type="hidden" :name="attr.key" :value="attrs[attr.key]">
+    </template>
+    <template x-for="id in [...pericias]" :key="id">
+      <input type="hidden" name="pericias_selecionadas" :value="id">
+    </template>
+
+    <!-- ── IDENTIFICAÇÃO ── -->
+    <div class="fs">
+      <div class="fs-h">Identificação</div>
+      <div class="fs-b">
+        <div style="margin-bottom:.75rem">
+          <div class="fg">
             <label>Nome do Personagem</label>
             {{ form.nome }}{{ form.nome.errors }}
           </div>
-          <div class="field-group">
-            <label>Divindade</label>
-            {{ form.divindade }}{{ form.divindade.errors }}
-          </div>
         </div>
-        <div class="ficha-grid-2">
+        <div class="g2">
           <!-- Raça -->
           <div>
-            <div class="field-group" style="margin-bottom:.5rem">
+            <div class="fg" style="margin-bottom:.5rem">
               <label>Raça</label>
               <select name="raca" id="id_raca" @change="selecionarRaca($event.target.value)">
                 <option value="">— Escolha uma raça —</option>
@@ -103,172 +108,280 @@
                 <option value="{{ r.pk }}" {% if form.raca.value == r.pk|stringformat:"s" %}selected{% endif %}>{{ r.nome }}</option>
                 {% endfor %}
               </select>
-              {{ form.raca.errors }}
             </div>
-            <div class="preview-box" x-show="racaSelecionada">
-              <div class="preview-title" x-text="racaSelecionada?.nome"></div>
-              <div class="preview-mods">
-                <template x-for="[attr, val] in modRacaLista()" :key="attr">
-                  <span :class="val > 0 ? 'preview-badge' : 'preview-badge neg'" x-text="nomeAttr(attr) + ' ' + (val > 0 ? '+' : '') + val"></span>
-                </template>
-                <template x-if="racaSelecionada?.deslocamento !== 9">
-                  <span class="preview-badge" x-text="'Deslocamento ' + racaSelecionada?.deslocamento + 'm'"></span>
-                </template>
+            <template x-if="racaSel">
+              <div class="pv-box">
+                <div class="pv-title" x-text="racaSel.nome"></div>
+                <div class="pv-badges">
+                  <template x-for="[k,v] in modRacaLista()" :key="k">
+                    <span :class="v > 0 ? 'badge badge-dark' : 'badge badge-neg'" x-text="nomeAttr(k) + ' ' + (v>0?'+':'') + v"></span>
+                  </template>
+                  <template x-if="racaSel.deslocamento !== 9">
+                    <span class="badge badge-blue" x-text="'Deslocamento ' + racaSel.deslocamento + 'm'"></span>
+                  </template>
+                </div>
+                <div class="pv-desc" x-text="racaSel.descricao?.substring(0,160) + '...'"></div>
               </div>
-              <div class="preview-desc" x-text="racaSelecionada?.descricao?.substring(0, 150) + '...'"></div>
-            </div>
-            <div class="preview-box" x-show="!racaSelecionada" style="color:#aaa;font-style:italic;display:flex;align-items:center;">
-              Selecione uma raça para ver os bônus
-            </div>
+            </template>
+            <template x-if="!racaSel">
+              <div class="pv-box pv-empty">Selecione uma raça para ver os bônus</div>
+            </template>
           </div>
+
           <!-- Origem -->
           <div>
-            <div class="field-group">
+            <div class="fg" style="margin-bottom:.5rem">
               <label>Origem</label>
-              {{ form.origem }}{{ form.origem.errors }}
+              <select name="origem" id="id_origem" @change="selecionarOrigem($event.target.value)">
+                <option value="">— Escolha uma origem —</option>
+                {% for o in form.origem.field.queryset %}
+                <option value="{{ o.pk }}" {% if form.origem.value == o.pk|stringformat:"s" %}selected{% endif %}>{{ o.nome }}</option>
+                {% endfor %}
+              </select>
             </div>
+            <template x-if="origemSel">
+              <div class="pv-box">
+                <div class="pv-title" x-text="origemSel.nome"></div>
+                <div class="pv-badges">
+                  <template x-for="p in origemSel.pericias_disponiveis" :key="p.id">
+                    <span class="badge badge-green" x-text="p.nome + ' (' + p.atributo_base + ')'"></span>
+                  </template>
+                </div>
+                <div class="pv-desc" x-text="origemSel.descricao"></div>
+              </div>
+            </template>
+            <template x-if="!origemSel">
+              <div class="pv-box pv-empty">Selecione uma origem para ver os benefícios disponíveis</div>
+            </template>
           </div>
+        </div>
+
+        <!-- Divindade -->
+        <div style="margin-top:.75rem" class="g2">
+          <div class="fg">
+            <label>Divindade (opcional)</label>
+            <select name="divindade" id="id_divindade" @change="selecionarDivindade($event.target.value)">
+              <option value="">— Nenhuma —</option>
+              {% for d in form.divindade.field.queryset %}
+              <option value="{{ d.pk }}" {% if form.divindade.value == d.pk|stringformat:"s" %}selected{% endif %}>{{ d.nome }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <template x-if="divindadeSel">
+            <div class="pv-box" style="align-self:end">
+              <div class="pv-title" x-text="divindadeSel.nome"></div>
+              <div class="pv-desc" x-text="divindadeSel.portfolio"></div>
+            </div>
+          </template>
         </div>
       </div>
     </div>
 
-    <!-- CLASSE & NÍVEL -->
-    <div class="ficha-section">
-      <div class="ficha-section-header">Classe &amp; Nível</div>
-      <div class="ficha-section-body ficha-grid-2">
+    <!-- ── CLASSE & NÍVEL ── -->
+    <div class="fs">
+      <div class="fs-h">Classe &amp; Nível</div>
+      <div class="fs-b g2">
         <div>
           {{ niveis_formset.management_form }}
           {% for nf in niveis_formset %}
-          <div class="classe-row">
+          <div class="cl-row">
             <div>{{ nf.classe }}{{ nf.id }}</div>
             <div>{{ nf.nivel }}</div>
             <div>{{ nf.DELETE }}</div>
           </div>
           {% endfor %}
-          {% if niveis_formset.non_form_errors %}<p style="color:#c00;font-size:.85rem">{{ niveis_formset.non_form_errors }}</p>{% endif %}
         </div>
-        <div>
-          <div class="preview-box" x-show="classeSelecionada">
-            <div class="preview-title" x-text="classeSelecionada?.nome"></div>
-            <div class="preview-mods">
-              <span class="preview-badge" x-text="'PV: ' + classeSelecionada?.pv_inicial + '+CON (nv1), +' + classeSelecionada?.pv_por_nivel + '+CON/nv'"></span>
-              <span class="preview-badge" x-text="'PM: ' + classeSelecionada?.pm_por_nivel + '/nv'"></span>
-              <span class="preview-badge" x-text="classeSelecionada?.qtd_pericias_treinadas + ' perícias'"></span>
+        <template x-if="classeSel">
+          <div class="pv-box">
+            <div class="pv-title" x-text="classeSel.nome"></div>
+            <div class="pv-badges">
+              <span class="badge badge-dark" x-text="'PV inicial: ' + classeSel.pv_inicial + '+CON'"></span>
+              <span class="badge badge-dark" x-text="'+' + classeSel.pv_por_nivel + '+CON / nível'"></span>
+              <span class="badge badge-dark" x-text="classeSel.pm_por_nivel + ' PM / nível'"></span>
+              <span class="badge badge-green" x-text="'Perícias: ' + classeSel.qtd_pericias_treinadas"  ></span>
+              <span class="badge badge-blue"  x-text="'PV nv1: ' + pvPreview()"></span>
+              <span class="badge badge-blue"  x-text="'PM nv1: ' + classeSel.pm_por_nivel"></span>
             </div>
-            <div class="preview-mods" style="margin-top:.3rem">
-              <span class="preview-badge" style="background:#2a5a2a">PV 1º nível: <span x-text="pvPreview()"></span></span>
-              <span class="preview-badge" style="background:#2a5a2a">PM 1º nível: <span x-text="classeSelecionada?.pm_por_nivel"></span></span>
-            </div>
-            <div class="preview-desc" style="margin-top:.4rem" x-text="classeSelecionada?.descricao"></div>
+            <div class="pv-desc" x-text="classeSel.descricao"></div>
           </div>
-          <div class="preview-box" x-show="!classeSelecionada" style="color:#aaa;font-style:italic;display:flex;align-items:center;">
-            Selecione uma classe ao lado para ver as informações
-          </div>
-        </div>
+        </template>
+        <template x-if="!classeSel">
+          <div class="pv-box pv-empty">Selecione uma classe ao lado para ver PV, PM e perícias disponíveis</div>
+        </template>
       </div>
     </div>
 
-    <!-- ATRIBUTOS -->
-    <div class="ficha-section">
-      <div class="ficha-section-header">Atributos — Distribuição por Pontos</div>
-      <div class="ficha-section-body">
-
+    <!-- ── ATRIBUTOS ── -->
+    <div class="fs">
+      <div class="fs-h">
+        <span>Atributos — Distribuição por Pontos</span>
+        <span style="font-size:.72rem;font-weight:400;opacity:.8">base 8–18 antes de modificadores raciais</span>
+      </div>
+      <div class="fs-b">
         <!-- Barra de pontos -->
-        <div class="pontos-bar">
+        <div class="pts-bar">
           <div>
-            <div class="pontos-label">Pontos restantes</div>
-            <div class="pontos-count" :class="pontosRestantes < 0 ? 'over' : 'ok'" x-text="pontosRestantes"></div>
+            <div style="font-size:.65rem;text-transform:uppercase;color:#888;font-weight:700">Restantes</div>
+            <div class="pts-num" :class="pontosRestantes < 0 ? 'neg' : pontosRestantes === 0 ? 'pos' : ''" x-text="pontosRestantes"></div>
           </div>
-          <div class="pontos-pip">
+          <div class="pts-pips">
             <template x-for="i in 20">
-              <span :class="i <= pontosGastos ? 'pip-used' : 'pip-free'"></span>
+              <span :class="i <= pontosGastos ? 'pip pip-on' : 'pip pip-off'"></span>
             </template>
           </div>
-          <div class="pontos-total" style="margin-left:auto;font-size:.8rem;color:#888">
-            <div>Mín. base: 8 | Máx. base: 18</div>
-            <div>Custo: 8=–2 · 9=–1 · 10=0 · 11=1 · 12=2 · 13=3 · 14=4 · 15=6 · 16=8 · 17=11 · 18=14</div>
+          <div class="pts-info">
+            8=–2 · 9=–1 · 10=0 · 11=1 · 12=2 · 13=3 · 14=4 · 15=6 · 16=8 · 17=11 · 18=14<br>
+            Total: 20 pontos
           </div>
         </div>
 
-        <!-- Blocos de atributo -->
+        <!-- Blocos -->
         <div class="attr-grid">
           <template x-for="attr in attrList" :key="attr.key">
             <div class="attr-box">
               <div class="attr-name" x-text="attr.sigla"></div>
               <div class="attr-total" x-text="totalAttr(attr.key)"></div>
-              <div class="attr-mod" :class="modAttr(attr.key) > 0 ? 'pos' : modAttr(attr.key) < 0 ? 'neg' : 'zero'"
-                   x-text="(modAttr(attr.key) >= 0 ? '+' : '') + modAttr(attr.key)"></div>
+              <div class="attr-mod" :class="modAttr(attr.key)>0?'pos':modAttr(attr.key)<0?'neg':'zero'"
+                   x-text="(modAttr(attr.key)>=0?'+':'')+modAttr(attr.key)"></div>
               <div class="attr-breakdown">
-                <span x-text="attrs[attr.key]" style="color:#333;font-weight:600"></span>
-                <template x-if="racaMod(attr.key) !== 0">
-                  <span x-text="' ' + (racaMod(attr.key) > 0 ? '+' : '') + racaMod(attr.key) + ' (raça)'" style="color:#8a6000"></span>
+                <span x-text="attrs[attr.key]" style="font-weight:600;color:#444"></span>
+                <template x-if="racaMod(attr.key)!==0">
+                  <span x-text="' '+(racaMod(attr.key)>0?'+':'')+racaMod(attr.key)+' raça'" style="color:#8a6000"></span>
                 </template>
               </div>
-              <div class="attr-controls">
-                <button type="button" class="attr-btn"
-                        :disabled="attrs[attr.key] <= 8"
-                        @click="diminuir(attr.key)">−</button>
-                <span class="base-val" x-text="attrs[attr.key]"></span>
-                <button type="button" class="attr-btn"
-                        :disabled="attrs[attr.key] >= 18 || proxCusto(attr.key) > pontosRestantes"
-                        @click="aumentar(attr.key)">+</button>
+              <div class="attr-ctrl">
+                <button type="button" class="a-btn" :disabled="attrs[attr.key]<=8" @click="diminuir(attr.key)">−</button>
+                <span class="attr-base" x-text="attrs[attr.key]"></span>
+                <button type="button" class="a-btn" :disabled="attrs[attr.key]>=18 || proxCusto(attr.key)>pontosRestantes" @click="aumentar(attr.key)">+</button>
               </div>
-              <div class="attr-cost">
-                <span x-text="'custo: ' + custoAtual(attr.key) + ' pt'"></span>
-              </div>
-              <!-- hidden inputs para o form Django -->
-              <input type="hidden" :name="attr.key" :value="attrs[attr.key]">
+              <div class="attr-custo" x-text="'custo: '+custoAtual(attr.key)+' pt'"></div>
             </div>
           </template>
         </div>
+      </div>
+    </div>
+
+    <!-- ── PERÍCIAS ── -->
+    <div class="fs">
+      <div class="fs-h">
+        <span>Perícias Treinadas</span>
+        <span style="font-size:.72rem;font-weight:400;opacity:.8">Classe + Origem (2) + bônus INT</span>
+      </div>
+      <div class="fs-b">
+
+        <!-- Perícias da Classe -->
+        <template x-if="classeSel">
+          <div style="margin-bottom:1rem">
+            <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:.5rem">
+              <span style="font-size:.78rem;font-weight:700;text-transform:uppercase;color:#555">Da Classe</span>
+              <span class="per-counter" :class="periciasClasseCount > classeSel.qtd_pericias_treinadas ? 'over' : periciasClasseCount === classeSel.qtd_pericias_treinadas ? 'ok' : 'under'"
+                    x-text="periciasClasseCount + ' / ' + classeSel.qtd_pericias_treinadas + ' selecionadas'"></span>
+            </div>
+            <div class="per-grid">
+              <template x-for="p in classeSel.pericias_disponiveis" :key="p.id">
+                <div class="per-item"
+                     :class="pericias.has(p.id) ? 'selected' : (periciasClasseCount >= classeSel.qtd_pericias_treinadas && !pericias.has(p.id) ? 'disabled' : '')"
+                     @click="togglePericia(p.id, 'classe')">
+                  <span x-text="p.nome"></span>
+                  <span class="per-atr" x-text="p.atributo_base"></span>
+                </div>
+              </template>
+            </div>
+          </div>
+        </template>
+        <template x-if="!classeSel">
+          <div style="color:#bbb;font-style:italic;margin-bottom:1rem">Selecione uma classe para ver as perícias disponíveis</div>
+        </template>
+
+        <!-- Perícias de Origem -->
+        <template x-if="origemSel && origemSel.pericias_disponiveis.length > 0">
+          <div style="margin-bottom:1rem">
+            <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:.5rem">
+              <span style="font-size:.78rem;font-weight:700;text-transform:uppercase;color:#555">Da Origem</span>
+              <span class="per-counter" :class="periciasOrigemCount > 2 ? 'over' : periciasOrigemCount === 2 ? 'ok' : 'under'"
+                    x-text="periciasOrigemCount + ' / 2 selecionadas'"></span>
+              <span style="font-size:.72rem;color:#888">Escolha até 2 benefícios de perícia</span>
+            </div>
+            <div class="per-grid">
+              <template x-for="p in origemSel.pericias_disponiveis" :key="p.id">
+                <div class="per-item"
+                     :class="pericias.has(p.id) ? 'selected' : (periciasOrigemCount >= 2 && !pericias.has(p.id) ? 'disabled' : '')"
+                     @click="togglePericia(p.id, 'origem')">
+                  <span x-text="p.nome"></span>
+                  <span class="per-atr" x-text="p.atributo_base"></span>
+                </div>
+              </template>
+            </div>
+          </div>
+        </template>
+
+        <!-- Perícias extras por INT -->
+        <template x-if="intBonus > 0">
+          <div style="margin-bottom:1rem">
+            <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:.5rem">
+              <span style="font-size:.78rem;font-weight:700;text-transform:uppercase;color:#555">Bônus de Inteligência</span>
+              <span class="per-counter" :class="periciasIntCount > intBonus ? 'over' : periciasIntCount === intBonus ? 'ok' : 'under'"
+                    x-text="periciasIntCount + ' / ' + intBonus + ' selecionadas'"></span>
+              <span style="font-size:.72rem;color:#888">Qualquer perícia (INT <span x-text="intBonus>=0?'+':''"></span><span x-text="intBonus"></span>)</span>
+            </div>
+            <div class="per-grid">
+              <template x-for="p in todasPericias" :key="p.id">
+                <template x-if="!pericias.has(p.id)">
+                  <div class="per-item"
+                       :class="periciasIntCount >= intBonus ? 'disabled' : ''"
+                       @click="togglePericia(p.id, 'int')">
+                    <span x-text="p.nome"></span>
+                    <span class="per-atr" x-text="p.atributo_base"></span>
+                  </div>
+                </template>
+              </template>
+            </div>
+          </div>
+        </template>
+
+        <!-- Resumo -->
+        <template x-if="pericias.size > 0">
+          <div style="margin-top:.5rem;padding:.5rem .75rem;background:#f0f7f0;border:1px solid #aad5aa;border-radius:4px;font-size:.78rem">
+            <span style="font-weight:700;color:#155724">✓ Selecionadas ({{ "{" }}{{ "{" }}pericias.size{{ "}" }}{{ "}" }}): </span>
+            <span x-text="[...pericias].map(id => todasPericias.find(p=>p.id===id)?.nome).filter(Boolean).join(', ')"></span>
+          </div>
+        </template>
 
       </div>
     </div>
 
-    <!-- RECURSOS -->
-    <div class="ficha-section">
-      <div class="ficha-section-header">Recursos</div>
-      <div class="ficha-section-body">
-        <div class="recurso-grid">
-          <div class="recurso-box">
-            <div class="recurso-name">Pontos de Vida</div>
-            <div class="recurso-input">
-              <span style="font-size:.8rem;color:#888">Atual</span>
-              <input type="number" name="pv_atual" value="{{ form.pv_atual.value|default:'0' }}" style="width:70px">
-            </div>
-            <div class="recurso-preview" x-show="classeSelecionada">
-              Máx estimado (nv1): <strong x-text="pvPreview()"></strong>
-            </div>
-          </div>
-          <div class="recurso-box">
-            <div class="recurso-name">Pontos de Mana</div>
-            <div class="recurso-input">
-              <span style="font-size:.8rem;color:#888">Atual</span>
-              <input type="number" name="pm_atual" value="{{ form.pm_atual.value|default:'0' }}" style="width:70px">
-            </div>
-            <div class="recurso-preview" x-show="classeSelecionada">
-              Máx estimado (nv1): <strong x-text="classeSelecionada?.pm_por_nivel"></strong>
-            </div>
-          </div>
-          <div class="recurso-box">
-            <div class="recurso-name">Dinheiro (TO)</div>
-            <div class="recurso-input">
-              <input type="number" name="dinheiro" value="{{ form.dinheiro.value|default:'0.00' }}" step="0.01" style="width:100px">
-            </div>
-          </div>
+    <!-- ── RECURSOS ── -->
+    <div class="fs">
+      <div class="fs-h">Recursos</div>
+      <div class="fs-b g3">
+        <div class="fg">
+          <label>PV Atual</label>
+          <input type="number" name="pv_atual" value="{{ form.pv_atual.value|default:'0' }}">
+          <template x-if="classeSel">
+            <span style="font-size:.72rem;color:#888">Máx estimado nv1: <strong x-text="pvPreview()"></strong></span>
+          </template>
+        </div>
+        <div class="fg">
+          <label>PM Atual</label>
+          <input type="number" name="pm_atual" value="{{ form.pm_atual.value|default:'0' }}">
+          <template x-if="classeSel">
+            <span style="font-size:.72rem;color:#888">Máx estimado nv1: <strong x-text="classeSel.pm_por_nivel"></strong></span>
+          </template>
+        </div>
+        <div class="fg">
+          <label>Dinheiro (TO)</label>
+          <input type="number" name="dinheiro" value="{{ form.dinheiro.value|default:'0.00' }}" step="0.01">
         </div>
       </div>
     </div>
 
-    <!-- ANOTAÇÕES -->
-    <div class="ficha-section">
-      <div class="ficha-section-header">Anotações</div>
-      <div class="ficha-section-body">
-        {{ form.anotacoes }}
-      </div>
+    <!-- ── ANOTAÇÕES ── -->
+    <div class="fs">
+      <div class="fs-h">Anotações</div>
+      <div class="fs-b">{{ form.anotacoes }}</div>
     </div>
 
-    <div style="display:flex;gap:.75rem;margin-top:1rem">
+    <div style="display:flex;gap:.75rem;margin-top:.5rem">
       <button type="submit" class="btn btn-primary">Salvar Personagem</button>
       <a href="{% url 'personagens:dashboard' %}" class="btn btn-secondary">Cancelar</a>
     </div>
@@ -277,110 +390,100 @@
 </div>
 
 <script>
-function fichaForm(initialAttrs, racasJson, classesJson, isNew, initialRacaId) {
+function fichaForm(initialAttrs, racasJson, classesJson, periciasJson, origensJson, divindadesJson, isNew, initialRacaId, initialOrigemId, initialPericiaIds) {
   return {
     attrs: { ...initialAttrs },
-    racas: racasJson,
-    classes: classesJson,
-    racaSelecionada: null,
-    classeSelecionada: null,
+    racas: racasJson, classes: classesJson, todasPericias: periciasJson,
+    origens: origensJson, divindades: divindadesJson,
+    racaSel: null, classeSel: null, origemSel: null, divindadeSel: null,
+    pericias: new Set(initialPericiaIds),
+    // rastreia a fonte de cada perícia selecionada
+    periciaFonte: {},
 
-    CUSTO: {8:-2, 9:-1, 10:0, 11:1, 12:2, 13:3, 14:4, 15:6, 16:8, 17:11, 18:14},
-
+    CUSTO: {8:-2,9:-1,10:0,11:1,12:2,13:3,14:4,15:6,16:8,17:11,18:14},
     attrList: [
-      {key:'forca',        sigla:'FOR', nome:'Força'},
-      {key:'destreza',     sigla:'DES', nome:'Destreza'},
-      {key:'constituicao', sigla:'CON', nome:'Constituição'},
-      {key:'inteligencia', sigla:'INT', nome:'Inteligência'},
-      {key:'sabedoria',    sigla:'SAB', nome:'Sabedoria'},
-      {key:'carisma',      sigla:'CAR', nome:'Carisma'},
+      {key:'forca',        sigla:'FOR'},{key:'destreza',     sigla:'DES'},
+      {key:'constituicao', sigla:'CON'},{key:'inteligencia', sigla:'INT'},
+      {key:'sabedoria',    sigla:'SAB'},{key:'carisma',      sigla:'CAR'},
     ],
 
     init() {
-      if (initialRacaId) this.selecionarRaca(initialRacaId);
-      // Watch classe selects in the formset
+      if (initialRacaId)   this.selecionarRaca(initialRacaId);
+      if (initialOrigemId) this.selecionarOrigem(initialOrigemId);
       this._watchClasses();
     },
 
     _watchClasses() {
       const update = () => {
-        const selects = document.querySelectorAll('[id^="id_nivelclasse_set-"][id$="-classe"]');
-        for (const sel of selects) {
-          if (sel.value) {
-            this.classeSelecionada = this.classes.find(c => c.id == sel.value) ?? null;
-            return;
-          }
+        const sels = document.querySelectorAll('[id^="id_nivelclasse_set-"][id$="-classe"]');
+        for (const s of sels) {
+          if (s.value) { this.classeSel = this.classes.find(c=>c.id==s.value)??null; return; }
         }
-        this.classeSelecionada = null;
+        this.classeSel = null;
       };
       update();
-      document.addEventListener('change', e => {
-        if (e.target.id && e.target.id.includes('classe')) update();
-      });
+      document.addEventListener('change', e => { if (e.target.id?.includes('classe')) update(); });
     },
 
-    selecionarRaca(id) {
-      this.racaSelecionada = this.racas.find(r => r.id == id) ?? null;
+    selecionarRaca(id)      { this.racaSel      = this.racas.find(r=>r.id==id)??null; },
+    selecionarOrigem(id)    { this.origemSel    = this.origens.find(o=>o.id==id)??null; },
+    selecionarDivindade(id) { this.divindadeSel = this.divindades.find(d=>d.id==id)??null; },
+
+    racaMod(attr)  { return this.racaSel?.['mod_'+attr] ?? 0; },
+    totalAttr(attr){ return this.attrs[attr] + this.racaMod(attr); },
+    modAttr(attr)  { return Math.floor((this.totalAttr(attr)-10)/2); },
+    custoAtual(attr){ return this.CUSTO[this.attrs[attr]]??0; },
+    proxCusto(attr){ const v=this.attrs[attr]; return (this.CUSTO[v+1]??99)-(this.CUSTO[v]??0); },
+
+    get pontosGastos(){ return Object.values(this.attrs).reduce((s,v)=>s+(this.CUSTO[v]??0),0); },
+    get pontosRestantes(){ return 20-this.pontosGastos; },
+
+    aumentar(attr){ if(this.attrs[attr]>=18||this.proxCusto(attr)>this.pontosRestantes)return; this.attrs[attr]++; },
+    diminuir(attr){ if(this.attrs[attr]<=8)return; this.attrs[attr]--; },
+
+    get intBonus(){ return Math.max(0,this.modAttr('inteligencia')); },
+
+    // Contadores por fonte
+    get periciasClasseCount(){
+      if(!this.classeSel)return 0;
+      const ids=new Set(this.classeSel.pericias_disponiveis.map(p=>p.id));
+      return [...this.pericias].filter(id=>ids.has(id)).length;
+    },
+    get periciasOrigemCount(){
+      if(!this.origemSel)return 0;
+      const ids=new Set(this.origemSel.pericias_disponiveis.map(p=>p.id));
+      return [...this.pericias].filter(id=>ids.has(id)&&this.periciaFonte[id]==='origem').length;
+    },
+    get periciasIntCount(){
+      return [...this.pericias].filter(id=>this.periciaFonte[id]==='int').length;
     },
 
-    racaMod(attr) {
-      if (!this.racaSelecionada) return 0;
-      return this.racaSelecionada['mod_' + attr] ?? 0;
+    togglePericia(id, fonte) {
+      if (this.pericias.has(id)) {
+        this.pericias.delete(id);
+        delete this.periciaFonte[id];
+      } else {
+        // Verificar limites por fonte
+        if (fonte==='classe' && this.periciasClasseCount >= this.classeSel?.qtd_pericias_treinadas) return;
+        if (fonte==='origem' && this.periciasOrigemCount >= 2) return;
+        if (fonte==='int'    && this.periciasIntCount   >= this.intBonus) return;
+        this.pericias.add(id);
+        this.periciaFonte[id] = fonte;
+      }
+      this.pericias = new Set([...this.pericias]); // trigger Alpine reactivity
     },
 
-    totalAttr(attr) {
-      return this.attrs[attr] + this.racaMod(attr);
+    pvPreview(){
+      if(!this.classeSel)return'—';
+      return this.classeSel.pv_inicial + this.modAttr('constituicao');
     },
 
-    modAttr(attr) {
-      return Math.floor((this.totalAttr(attr) - 10) / 2);
+    modRacaLista(){
+      if(!this.racaSel)return[];
+      return ['forca','destreza','constituicao','inteligencia','sabedoria','carisma']
+        .map(k=>[k,this.racaSel['mod_'+k]]).filter(([,v])=>v!==0);
     },
-
-    custoAtual(attr) {
-      return this.CUSTO[this.attrs[attr]] ?? 0;
-    },
-
-    proxCusto(attr) {
-      const v = this.attrs[attr];
-      return (this.CUSTO[v+1] ?? 99) - (this.CUSTO[v] ?? 0);
-    },
-
-    get pontosGastos() {
-      return Object.values(this.attrs).reduce((s, v) => s + (this.CUSTO[v] ?? 0), 0);
-    },
-
-    get pontosRestantes() {
-      return 20 - this.pontosGastos;
-    },
-
-    aumentar(attr) {
-      if (this.attrs[attr] >= 18) return;
-      if (this.proxCusto(attr) > this.pontosRestantes) return;
-      this.attrs[attr]++;
-    },
-
-    diminuir(attr) {
-      if (this.attrs[attr] <= 8) return;
-      this.attrs[attr]--;
-    },
-
-    pvPreview() {
-      if (!this.classeSelecionada) return '—';
-      const modCon = this.modAttr('constituicao');
-      return this.classeSelecionada.pv_inicial + modCon;
-    },
-
-    modRacaLista() {
-      if (!this.racaSelecionada) return [];
-      const keys = ['forca','destreza','constituicao','inteligencia','sabedoria','carisma'];
-      return keys
-        .map(k => [k, this.racaSelecionada['mod_' + k]])
-        .filter(([_, v]) => v !== 0);
-    },
-
-    nomeAttr(key) {
-      return {forca:'For', destreza:'Des', constituicao:'Con', inteligencia:'Int', sabedoria:'Sab', carisma:'Car'}[key];
-    },
+    nomeAttr(k){ return {forca:'For',destreza:'Des',constituicao:'Con',inteligencia:'Int',sabedoria:'Sab',carisma:'Car'}[k]; },
   }
 }
 </script>

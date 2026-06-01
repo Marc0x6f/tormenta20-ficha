@@ -44,8 +44,42 @@ def _classes_json():
             'pm_por_nivel': c.pm_por_nivel,
             'qtd_pericias_treinadas': c.qtd_pericias_treinadas,
             'descricao': c.descricao,
+            'pericias_disponiveis': [
+                {'id': p.pk, 'nome': p.nome, 'atributo_base': p.atributo_base}
+                for p in c.pericias_disponiveis.all()
+            ],
         }
-        for c in Classe.objects.all()
+        for c in Classe.objects.prefetch_related('pericias_disponiveis').all()
+    ])
+
+
+def _pericias_json():
+    from regras.models import Pericia as P
+    return json.dumps([
+        {'id': p.pk, 'nome': p.nome, 'atributo_base': p.atributo_base}
+        for p in P.objects.all()
+    ])
+
+
+def _origens_json():
+    from regras.models import Origem
+    return json.dumps([
+        {
+            'id': o.pk, 'nome': o.nome, 'descricao': o.descricao,
+            'pericias_disponiveis': [
+                {'id': p.pk, 'nome': p.nome, 'atributo_base': p.atributo_base}
+                for p in o.pericias_disponiveis.all()
+            ],
+        }
+        for o in Origem.objects.prefetch_related('pericias_disponiveis').all()
+    ])
+
+
+def _divindades_json():
+    from regras.models import Divindade
+    return json.dumps([
+        {'id': d.pk, 'nome': d.nome, 'portfolio': d.portfolio}
+        for d in Divindade.objects.all()
     ])
 
 
@@ -75,6 +109,22 @@ def dashboard(request):
 
 
 # ---------------------------------------------------------------------------
+# Helpers
+# ---------------------------------------------------------------------------
+
+def _salvar_pericias(personagem, ids_selecionados):
+    """Marca como treinada apenas as perícias da lista; desmarca o restante."""
+    from .models import PericiaPersonagem
+    ids = set(int(i) for i in ids_selecionados if i)
+    PericiaPersonagem.objects.filter(personagem=personagem).update(treinada=False)
+    for pid in ids:
+        PericiaPersonagem.objects.update_or_create(
+            personagem=personagem, pericia_id=pid,
+            defaults={'treinada': True, 'outros_bonus': 0},
+        )
+
+
+# ---------------------------------------------------------------------------
 # Personagem CRUD
 # ---------------------------------------------------------------------------
 
@@ -91,14 +141,21 @@ class PersonagemCreateView(LoginRequiredMixin, CreateView):
             ctx['niveis_formset'] = NivelClasseFormSet()
         ctx['racas_json'] = _racas_json()
         ctx['classes_json'] = _classes_json()
+        ctx['pericias_json'] = _pericias_json()
+        ctx['origens_json'] = _origens_json()
+        ctx['divindades_json'] = _divindades_json()
         ctx['initial_attrs'] = json.dumps({'forca': 10, 'destreza': 10, 'constituicao': 10,
                                            'inteligencia': 10, 'sabedoria': 10, 'carisma': 10})
+        ctx['initial_raca_id'] = ''
+        ctx['initial_origem_id'] = ''
+        ctx['initial_pericias'] = '[]'
         ctx['is_new'] = True
         return ctx
 
     def form_valid(self, form):
         form.instance.owner = self.request.user
         self.object = form.save()
+        _salvar_pericias(self.object, self.request.POST.getlist('pericias_selecionadas'))
         niveis_fs = NivelClasseFormSet(self.request.POST, instance=self.object)
         if niveis_fs.is_valid():
             niveis_fs.save()
@@ -124,17 +181,24 @@ class PersonagemUpdateView(LoginRequiredMixin, UpdateView):
             ctx['niveis_formset'] = NivelClasseFormSet(instance=self.object)
         ctx['racas_json'] = _racas_json()
         ctx['classes_json'] = _classes_json()
+        ctx['pericias_json'] = _pericias_json()
+        ctx['origens_json'] = _origens_json()
+        ctx['divindades_json'] = _divindades_json()
         p = self.object
         ctx['initial_attrs'] = json.dumps({
             'forca': p.forca, 'destreza': p.destreza, 'constituicao': p.constituicao,
             'inteligencia': p.inteligencia, 'sabedoria': p.sabedoria, 'carisma': p.carisma,
         })
         ctx['initial_raca_id'] = p.raca_id or ''
+        ctx['initial_origem_id'] = p.origem_id or ''
+        treinadas = list(p.pericias.filter(treinada=True).values_list('pericia_id', flat=True))
+        ctx['initial_pericias'] = json.dumps(treinadas)
         ctx['is_new'] = False
         return ctx
 
     def form_valid(self, form):
         self.object = form.save()
+        _salvar_pericias(self.object, self.request.POST.getlist('pericias_selecionadas'))
         niveis_fs = NivelClasseFormSet(self.request.POST, instance=self.object)
         if niveis_fs.is_valid():
             niveis_fs.save()

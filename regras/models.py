@@ -98,6 +98,7 @@ class Divindade(models.Model):
 class Origem(models.Model):
     nome = models.CharField(max_length=60, unique=True)
     poderes = models.ManyToManyField(Poder, blank=True, related_name="origens")
+    pericias_disponiveis = models.ManyToManyField(Pericia, blank=True, related_name="origens")
     descricao = models.TextField(blank=True)
 
     class Meta:
