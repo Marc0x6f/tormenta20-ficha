@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Meus Personagens — Tormenta20{% endblock %}
+{% block content %}
+<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem;">
+  <h1 style="margin:0">Meus Personagens</h1>
+  <a href="{% url 'personagens:criar' %}" class="btn btn-primary">+ Novo Personagem</a>
+</div>
+
+{% if personagens %}
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem;">
+    {% for p in personagens %}
+    <div class="card" style="display:flex;flex-direction:column;gap:.5rem;">
+      <h3 style="margin:0">{{ p.nome }}</h3>
+      <div style="font-size:.85rem;color:#666;">
+        {% if p.raca %}{{ p.raca }}{% else %}<em>sem raça</em>{% endif %}
+        {% if p.origem %} · {{ p.origem }}{% endif %}
+      </div>
+      <div style="display:flex;gap:.5rem;margin-top:.5rem;">
+        <a href="{% url 'personagens:detalhe' p.pk %}" class="btn btn-primary btn-sm">Ver ficha</a>
+        <a href="{% url 'personagens:editar' p.pk %}" class="btn btn-secondary btn-sm">Editar</a>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="card" style="text-align:center;padding:3rem;">
+    <p style="color:#888;margin-bottom:1rem">Você ainda não tem personagens.</p>
+    <a href="{% url 'personagens:criar' %}" class="btn btn-primary">Criar meu primeiro personagem</a>
+  </div>
+{% endif %}
+{% endblock %}

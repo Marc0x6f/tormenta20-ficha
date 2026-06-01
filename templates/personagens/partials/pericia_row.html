@@ -1,0 +1,23 @@
+<tr id="pericia-{{ item.pericia.pk }}">
+  <td>{{ item.pericia.nome }}</td>
+  <td>{{ item.pericia.get_atributo_base_display }}</td>
+  <td style="text-align:center">
+    {% if item.treinada %}
+      <span class="badge badge-green">Sim</span>
+    {% else %}
+      <span class="badge badge-gray">Não</span>
+    {% endif %}
+  </td>
+  <td style="text-align:center;font-weight:bold">
+    {% if item.total >= 0 %}+{% endif %}{{ item.total }}
+  </td>
+  <td style="text-align:center">
+    <button class="btn btn-sm btn-secondary"
+            hx-post="{% url 'personagens:toggle_pericia' personagem.pk item.pericia.pk %}"
+            hx-target="#pericia-{{ item.pericia.pk }}"
+            hx-swap="outerHTML"
+            hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'>
+      {% if item.treinada %}Destreinar{% else %}Treinar{% endif %}
+    </button>
+  </td>
+</tr>

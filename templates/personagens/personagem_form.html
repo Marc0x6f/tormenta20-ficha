@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}{% if object %}Editar{% else %}Novo{% endif %} Personagem — Tormenta20{% endblock %}
+{% block content %}
+<h1>{% if object %}Editar {{ object.nome }}{% else %}Novo Personagem{% endif %}</h1>
+
+<form method="post">
+  {% csrf_token %}
+
+  <div class="card">
+    <h3>Identificação</h3>
+    <div class="form-group">
+      <label>Nome</label>{{ form.nome }}{{ form.nome.errors }}
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>Raça</label>{{ form.raca }}{{ form.raca.errors }}</div>
+      <div class="form-group"><label>Origem</label>{{ form.origem }}{{ form.origem.errors }}</div>
+      <div class="form-group"><label>Divindade</label>{{ form.divindade }}{{ form.divindade.errors }}</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Atributos</h3>
+    <div class="form-row">
+      <div class="form-group"><label>Força</label>{{ form.forca }}{{ form.forca.errors }}</div>
+      <div class="form-group"><label>Destreza</label>{{ form.destreza }}{{ form.destreza.errors }}</div>
+      <div class="form-group"><label>Constituição</label>{{ form.constituicao }}{{ form.constituicao.errors }}</div>
+      <div class="form-group"><label>Inteligência</label>{{ form.inteligencia }}{{ form.inteligencia.errors }}</div>
+      <div class="form-group"><label>Sabedoria</label>{{ form.sabedoria }}{{ form.sabedoria.errors }}</div>
+      <div class="form-group"><label>Carisma</label>{{ form.carisma }}{{ form.carisma.errors }}</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Classe(s) e Nível</h3>
+    {{ niveis_formset.management_form }}
+    <table>
+      <thead><tr><th>Classe</th><th style="width:80px">Nível</th><th style="width:60px">Remover</th></tr></thead>
+      <tbody>
+        {% for nf in niveis_formset %}
+        <tr>
+          <td>{{ nf.classe }}{{ nf.id }}</td>
+          <td>{{ nf.nivel }}</td>
+          <td style="text-align:center">{{ nf.DELETE }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% if niveis_formset.non_form_errors %}<p style="color:#c00">{{ niveis_formset.non_form_errors }}</p>{% endif %}
+  </div>
+
+  <div class="card">
+    <h3>Recursos</h3>
+    <div class="form-row">
+      <div class="form-group"><label>PV atual</label>{{ form.pv_atual }}{{ form.pv_atual.errors }}</div>
+      <div class="form-group"><label>PM atual</label>{{ form.pm_atual }}{{ form.pm_atual.errors }}</div>
+      <div class="form-group"><label>Dinheiro (TO)</label>{{ form.dinheiro }}{{ form.dinheiro.errors }}</div>
+    </div>
+    <div class="form-group"><label>Anotações</label>{{ form.anotacoes }}{{ form.anotacoes.errors }}</div>
+  </div>
+
+  <div style="display:flex;gap:.75rem;">
+    <button type="submit" class="btn btn-primary">Salvar</button>
+    <a href="{% url 'personagens:dashboard' %}" class="btn btn-secondary">Cancelar</a>
+  </div>
+</form>
+{% endblock %}

@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% block title %}{{ object.nome }} — Tormenta20{% endblock %}
+{% block content %}
+
+<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem;flex-wrap:wrap;gap:.75rem;">
+  <h1 style="margin:0">{{ object.nome }}</h1>
+  <div style="display:flex;gap:.5rem;">
+    <a href="{% url 'personagens:editar' object.pk %}" class="btn btn-secondary btn-sm">Editar</a>
+    <a href="{% url 'personagens:dashboard' %}" class="btn btn-secondary btn-sm">← Voltar</a>
+  </div>
+</div>
+
+<!-- Identificação -->
+<div class="card">
+  <div style="display:flex;gap:2rem;flex-wrap:wrap;font-size:.9rem;">
+    <div><strong>Raça:</strong> {{ object.raca|default:"—" }}</div>
+    <div><strong>Origem:</strong> {{ object.origem|default:"—" }}</div>
+    <div><strong>Divindade:</strong> {{ object.divindade|default:"—" }}</div>
+    <div><strong>Nível total:</strong> {{ nivel_total }}</div>
+    {% for nc in niveis %}
+      <div><strong>{{ nc.classe }}:</strong> nível {{ nc.nivel }}</div>
+    {% endfor %}
+  </div>
+</div>
+
+<!-- Atributos -->
+<div class="card">
+  <h3>Atributos</h3>
+  <div class="stat-block">
+    {% for nome, vals in atributos.items %}
+    <div class="stat">
+      <div class="label">{{ nome|capfirst }}</div>
+      <div class="value">{{ vals.0 }}</div>
+      <div class="label">mod {% if vals.1 >= 0 %}+{% endif %}{{ vals.1 }}</div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+<!-- Derivados -->
+<div class="card">
+  <h3>Derivados</h3>
+  <div class="stat-block">
+    <div class="stat">
+      <div class="label">PV atual / máx</div>
+      <div class="value">{{ object.pv_atual }} / {{ pv_max }}</div>
+    </div>
+    <div class="stat">
+      <div class="label">PM atual / máx</div>
+      <div class="value">{{ object.pm_atual }} / {{ pm_max }}</div>
+    </div>
+    <div class="stat">
+      <div class="label">Defesa</div>
+      <div class="value">{{ defesa }}</div>
+    </div>
+    <div class="stat">
+      <div class="label">Dinheiro (TO)</div>
+      <div class="value">{{ object.dinheiro }}</div>
+    </div>
+  </div>
+</div>
+
+<!-- Perícias -->
+<div class="card">
+  <h3>Perícias</h3>
+  {% if pericias_lista %}
+  <table>
+    <thead>
+      <tr>
+        <th>Perícia</th>
+        <th>Atributo</th>
+        <th style="text-align:center">Treinada</th>
+        <th style="text-align:center">Total</th>
+        <th style="text-align:center">Ação</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for item in pericias_lista %}
+        {% include "personagens/partials/pericia_row.html" with personagem=object %}
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+    <p style="color:#888">Nenhuma perícia cadastrada no sistema ainda.</p>
+  {% endif %}
+</div>
+
+{% if object.anotacoes %}
+<div class="card">
+  <h3>Anotações</h3>
+  <p style="white-space:pre-wrap">{{ object.anotacoes }}</p>
+</div>
+{% endif %}
+
+{% endblock %}

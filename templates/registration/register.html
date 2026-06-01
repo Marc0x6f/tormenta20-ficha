@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Cadastro — Tormenta20{% endblock %}
+{% block content %}
+<div class="card" style="max-width:400px;margin:auto;">
+  <h2>Criar conta</h2>
+  <form method="post">
+    {% csrf_token %}
+    {% for field in form %}
+      <div class="form-group">
+        {{ field.label_tag }}
+        {{ field }}
+        {{ field.errors }}
+      </div>
+    {% endfor %}
+    <button type="submit" class="btn btn-primary" style="width:100%">Cadastrar</button>
+  </form>
+  <p style="margin-top:1rem;text-align:center;font-size:.9rem">
+    Já tem conta? <a href="{% url 'login' %}">Entrar</a>
+  </p>
+</div>
+{% endblock %}

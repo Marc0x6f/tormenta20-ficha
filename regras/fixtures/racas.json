@@ -1,0 +1,90 @@
+[
+  {
+    "model": "regras.raca", "pk": 1,
+    "fields": {
+      "nome": "Humano",
+      "tamanho": "Médio", "deslocamento": 9,
+      "mod_forca": 0, "mod_destreza": 0, "mod_constituicao": 0,
+      "mod_inteligencia": 0, "mod_sabedoria": 0, "mod_carisma": 0,
+      "poderes_raciais": [],
+      "descricao": "+2 em três atributos diferentes à escolha. Versátil: treinado em duas perícias a escolha (pode trocar uma por um poder geral)."
+    }
+  },
+  {
+    "model": "regras.raca", "pk": 2,
+    "fields": {
+      "nome": "Anão",
+      "tamanho": "Médio", "deslocamento": 6,
+      "mod_forca": 0, "mod_destreza": -2, "mod_constituicao": 4,
+      "mod_inteligencia": 0, "mod_sabedoria": 2, "mod_carisma": 0,
+      "poderes_raciais": [],
+      "descricao": "Con +4, Sab +2, Des -2. Deslocamento 6m (não reduzido por armadura). Visão no escuro. +3 PV no 1º nível, +1 por nível. Armas anãs são simples, +2 no ataque com elas."
+    }
+  },
+  {
+    "model": "regras.raca", "pk": 3,
+    "fields": {
+      "nome": "Dahllan",
+      "tamanho": "Médio", "deslocamento": 9,
+      "mod_forca": 0, "mod_destreza": 2, "mod_constituicao": 0,
+      "mod_inteligencia": -2, "mod_sabedoria": 4, "mod_carisma": 0,
+      "poderes_raciais": [],
+      "descricao": "Sab +4, Des +2, Int -2. Pode lançar Controlar Plantas (Sab). Armadura de Allihanna: 1 PM → +2 Defesa até fim da cena. Empatia Selvagem: comunica com animais."
+    }
+  },
+  {
+    "model": "regras.raca", "pk": 4,
+    "fields": {
+      "nome": "Elfo",
+      "tamanho": "Médio", "deslocamento": 12,
+      "mod_forca": 0, "mod_destreza": 2, "mod_constituicao": -2,
+      "mod_inteligencia": 4, "mod_sabedoria": 0, "mod_carisma": 0,
+      "poderes_raciais": [],
+      "descricao": "Int +4, Des +2, Con -2. Deslocamento 12m. +1 PM por nível. Visão na penumbra. +2 em Misticismo e Percepção."
+    }
+  },
+  {
+    "model": "regras.raca", "pk": 5,
+    "fields": {
+      "nome": "Goblin",
+      "tamanho": "Pequeno", "deslocamento": 9,
+      "mod_forca": 0, "mod_destreza": 4, "mod_constituicao": 0,
+      "mod_inteligencia": 2, "mod_sabedoria": 0, "mod_carisma": -2,
+      "poderes_raciais": [],
+      "descricao": "Des +4, Int +2, Car -2. Tamanho Pequeno. Visão no escuro, escalar igual ao deslocamento. +2 em Fortitude. Recuperação de PV/PM mínima igual ao nível."
+    }
+  },
+  {
+    "model": "regras.raca", "pk": 6,
+    "fields": {
+      "nome": "Lefou",
+      "tamanho": "Médio", "deslocamento": 9,
+      "mod_forca": 0, "mod_destreza": 0, "mod_constituicao": 0,
+      "mod_inteligencia": 0, "mod_sabedoria": 0, "mod_carisma": -2,
+      "poderes_raciais": [],
+      "descricao": "+2 em três atributos diferentes (exceto Car), Car -2. Cria da Tormenta: tipo monstro, +5 em resistências contra lefeu/Tormenta. Deformidade: +2 em duas perícias."
+    }
+  },
+  {
+    "model": "regras.raca", "pk": 7,
+    "fields": {
+      "nome": "Minotauro",
+      "tamanho": "Médio", "deslocamento": 9,
+      "mod_forca": 4, "mod_destreza": 0, "mod_constituicao": 2,
+      "mod_inteligencia": 0, "mod_sabedoria": -2, "mod_carisma": 0,
+      "poderes_raciais": [],
+      "descricao": "For +4, Con +2, Sab -2. Chifres: ataque 1d6, pode gastar 1 PM por ataque extra. Couro Rígido: +1 Defesa. Faro: não fica desprevenido. Medo de Altura: abalado adjacente a quedas de 3m+."
+    }
+  },
+  {
+    "model": "regras.raca", "pk": 8,
+    "fields": {
+      "nome": "Qareen",
+      "tamanho": "Médio", "deslocamento": 9,
+      "mod_forca": 0, "mod_destreza": 0, "mod_constituicao": 0,
+      "mod_inteligencia": 2, "mod_sabedoria": -2, "mod_carisma": 4,
+      "poderes_raciais": [],
+      "descricao": "Car +4, Int +2, Sab -2. Desejos: -1 PM em magias lançadas atendendo pedidos. Resistência Elemental 10 (tipo à escolha). Tatuagem Mística: lança 1 magia de 1º círculo (Car)."
+    }
+  }
+]
